@@ -1,0 +1,38 @@
+{
+ "name": "വീതം: ശമ്പള ബജറ്റ്",
+ "short_name": "വീതം",
+ "description": "ശമ്പളം വിഭജിക്കാനും ചെലവുകൾ പറഞ്ഞോ എഴുതിയോ ചേർക്കാനും ഒരു മലയാളം ആപ്പ്",
+ "lang": "ml",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4F0E7",
+ "theme_color": "#0F4C3A",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

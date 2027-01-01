@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8" data-app>
+<title data-app>വീതം: ശമ്പള ബജറ്റ്</title>
+<meta name="claude:search" data-app content="A personal salary budgeting app in Malayalam with an English switch. A person enters a monthly salary, splits it 20-10-10-15-45 into savings, emergency fund, travel, personal and household, logs expenses, browses history and compares budget rules. Calm emerald, cream and gold look with a faint eight-pointed star pattern, in light and dark. Also called a budget planner, expense tracker, money manager or salary calculator.">
+<meta name="description" data-app content="ശമ്പളം 20-10-10-15-45 രീതിയിൽ വിഭജിക്കാനും ചെലവ് രേഖപ്പെടുത്താനുമുള്ള ആപ്പ്">
+<!-- PWA / ഹോം സ്ക്രീൻ സൗഹൃദ ടാഗുകൾ -->
+<meta name="viewport" data-app content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" data-app content="#0F4C3A">
+<meta name="mobile-web-app-capable" data-app content="yes">
+<meta name="apple-mobile-web-app-capable" data-app content="yes">
+<meta name="apple-mobile-web-app-title" data-app content="വീതം">
+<meta name="application-name" data-app content="വീതം">
+<meta name="apple-mobile-web-app-status-bar-style" data-app content="black-translucent">
+<meta name="format-detection" data-app content="telephone=no">
+<link rel="apple-touch-icon" data-app href="data:image/png;base64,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">
+<link rel="icon" type="image/png" data-app href="data:image/png;base64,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">
+<link rel="preconnect" data-app href="https://fonts.googleapis.com">
+<link rel="preconnect" data-app href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" data-app href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Anek+Malayalam:wght@400;500;600;700&family=Manjari:wght@400;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://shisthih1400-tech.github.io/budget/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="വീതം: ശമ്പള ബജറ്റ്">
+<meta property="og:description" content="ശമ്പളം വിഭജിക്കാനും ചെലവുകൾ പറഞ്ഞോ എഴുതിയോ ചേർക്കാനും ഒരു മലയാളം ആപ്പ്">
+<meta property="og:url" content="https://shisthih1400-tech.github.io/budget/">
+<meta property="og:image" content="https://shisthih1400-tech.github.io/budget/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style data-app>
+/* ---------- നിറങ്ങൾ: ലൈറ്റ് / ഡാർക്ക് ----------
+   .paper: പച്ച ബാറിനുള്ളിലും സാധാരണ കാർഡ് നിറങ്ങൾ തിരികെ നൽകുന്നു */
+:root,.paper{
+  color-scheme:light;
+  --bg:#F4F0E7; --card:#FCFAF4; --field:#0F4C3A; --field2:#C9C2AF; --ink:#14231C; --muted:#46564D; --line:#DCD4C1;
+  --soft:#F0EADC; --brand:#0F4C3A; --onbrand:#fff; --gold:#9A7122; --gold-t:#75500B; --gold-b:#F5E6BD;
+  --savings:#1f8a5b; --emergency:#8350ad; --travel:#a8692a; --personal:#b83d7d; --household:#2f66b8;
+  --amber:#dfa11c; --amber-t:#75500B; --amber-b:#F5E6BD; --red:#A3301F; --red-t:#A3301F; --red-b:#F8E3DC; --good-t:#0F4C3A; --good-b:#DFEBDD;
+  --lift:0 8px 26px rgba(15,76,58,.09); --shadow:0 20px 54px rgba(15,50,38,.26);
+  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cpath d='M56 0L72.4 16.4L95.6 16.4L95.6 39.6L112 56L95.6 72.4L95.6 95.6L72.4 95.6L56 112L39.6 95.6L16.4 95.6L16.4 72.4L0 56L16.4 39.6L16.4 16.4L39.6 16.4ZM67.14 29.1L71.76 40.24L82.9 44.86L78.29 56L82.9 67.14L71.76 71.76L67.14 82.9L56 78.29L44.86 82.9L40.24 71.76L29.1 67.14L33.71 56L29.1 44.86L40.24 40.24L44.86 29.1L56 33.71Z' fill='none' stroke='%239A7122' stroke-opacity='.15' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+:root[data-mode=dark],[data-mode=dark] .paper{
+  color-scheme:dark;
+  --bg:#0B1511; --card:#12221B; --field:#0F4C3A; --field2:#3A5246; --ink:#E9EFE9; --muted:#C0CEC6; --line:#25382E;
+  --soft:#1A2D24; --brand:#8FD0B2; --onbrand:#08251B; --gold:#D9B565; --gold-t:#F2D48C; --gold-b:#2A2412;
+  --savings:#3aa873; --emergency:#a084e0; --travel:#b87f34; --personal:#d9609f; --household:#4f8fdc;
+  --amber:#f0bd45; --amber-t:#F2D48C; --amber-b:#2A2412; --red:#F0A08F; --red-t:#F0A08F; --red-b:#3A1F1A; --good-t:#8FD0B2; --good-b:#16382B;
+  --lift:0 8px 26px rgba(0,10,6,.45); --shadow:0 20px 54px rgba(0,0,0,.6);
+  --stars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112'%3E%3Cpath d='M56 0L72.4 16.4L95.6 16.4L95.6 39.6L112 56L95.6 72.4L95.6 95.6L72.4 95.6L56 112L39.6 95.6L16.4 95.6L16.4 72.4L0 56L16.4 39.6L16.4 16.4L39.6 16.4ZM67.14 29.1L71.76 40.24L82.9 44.86L78.29 56L82.9 67.14L71.76 71.76L67.14 82.9L56 78.29L44.86 82.9L40.24 71.76L29.1 67.14L33.71 56L29.1 44.86L40.24 40.24L44.86 29.1L56 33.71Z' fill='none' stroke='%23D9B565' stroke-opacity='.13' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+/* പച്ച ഭാഗങ്ങൾ: മുകൾ ബാർ, പ്രധാന ഫലം */
+.hero,.win{
+  --card:#0B3D2E; --ink:#fff; --muted:#CFE0D6; --soft:#1A5C48; --line:#3B7762; --brand:#F2D48C; --onbrand:#2A1E05;
+  --good-t:#CFEBDC; --good-b:#1A5C48; --red-t:#FFC2B5; color:var(--ink);
+}
+.paper{color:var(--ink);background:var(--card)}
+:root{--khatam:polygon(50% 0%,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0% 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%);--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16'%3E%3Cpath d='M0 8H14M30 8H44' stroke='%23D9B565' stroke-opacity='.45'/%3E%3Cpath d='M22 2.4L23.64 4.04L25.96 4.04L25.96 6.36L27.6 8L25.96 9.64L25.96 11.96L23.64 11.96L22 13.6L20.36 11.96L18.04 11.96L18.04 9.64L16.4 8L18.04 6.36L18.04 4.04L20.36 4.04Z' fill='%23D9B565'/%3E%3C/svg%3E");--head:"Anek Malayalam","Noto Sans Malayalam",system-ui,sans-serif}
+/* ---------- അടിസ്ഥാനം ---------- */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;background:var(--bg)}
+/* പേജിനു പിന്നിലെ നേർത്ത സ്വർണ്ണ പാറ്റേൺ. വായിക്കാനുള്ളതെല്ലാം നിറമുള്ള കാർഡുകളിലാണ്. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--stars) center top}
+/* ഫോണിന്റെ സ്റ്റാറ്റസ് ബാർ വരെ കട്ടിയുള്ള പച്ച */
+body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--field);z-index:30}
+body{margin:0;color:var(--ink);font:400 17px/1.6 Manjari,"Noto Sans Malayalam","Nirmala UI","Malayalam Sangam MN",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3,b,button,.btn,.n,.tag,.inp,.step input,.hd,.figure,.tot,.left,.macro,.fld,#nav a,.brand{font-family:var(--head)}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-weight:400;line-height:1.5}
+ul{list-style:none}
+h1{font-size:26px;line-height:1.25;font-weight:700}
+h2{font-size:20px;line-height:1.4;font-weight:600}
+h3{font-size:17px;line-height:1.4;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit;font-variant-numeric:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+button:disabled{cursor:not-allowed;opacity:.48}
+a{color:var(--brand)}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.n{white-space:nowrap}
+.mute{color:var(--muted)}
+.sm{font-size:15px;line-height:1.55}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-c=savings]{--c:var(--savings)}[data-c=emergency]{--c:var(--emergency)}[data-c=travel]{--c:var(--travel)}[data-c=personal]{--c:var(--personal)}[data-c=household]{--c:var(--household)}
+/* ---------- ചട്ടക്കൂട്: മൊബൈലിൽ താഴെ നാവിഗേഷൻ, ഡെസ്ക്ടോപ്പിൽ സൈഡ്ബാർ ---------- */
+#view{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+.page{padding:20px 16px 0;max-width:1120px;margin:0 auto;display:grid;gap:16px}
+.pagehead{padding-top:calc(4px + env(safe-area-inset-top))}
+#nav{position:fixed;z-index:20;inset:auto 0 0 0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#nav .brand,#nav .navadd{display:none}
+#nav a{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px;min-height:52px;border-radius:14px;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.3;font-weight:500;text-align:center}
+#nav a[aria-current]{color:var(--onbrand);background:var(--brand);font-weight:600}
+#fab{position:fixed;z-index:21;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;box-shadow:0 8px 24px rgba(8,45,33,.35);transition:transform .15s}
+#micfab{position:fixed;z-index:21;right:84px;bottom:calc(84px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:20px;background:var(--gold-b);color:var(--gold-t);border:1px solid var(--gold);display:grid;place-items:center;box-shadow:0 8px 24px rgba(8,45,33,.22);transition:transform .15s}
+#micfab:active{transform:scale(.94)}#micfab svg{width:27px;height:27px}
+#fab:active{transform:scale(.94)}
+#fab svg{width:28px;height:28px;stroke-width:2.2}
+/* ---------- കാർഡ്, ബട്ടൺ, ഫീൽഡ് ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--lift);padding:18px;display:grid;gap:14px;align-content:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:14px;font-weight:600;font-size:15px;line-height:1.35;background:var(--soft);color:var(--ink);text-align:center;transition:background .15s}
+.btn.pri{background:var(--brand);color:var(--onbrand)}
+.btn.line{background:none;border:1px solid var(--line)}
+.btn.dng{background:var(--red-b);color:var(--red-t)}
+.btn.full{width:100%}
+.btn.slim{min-height:44px;padding:6px 14px;font-size:15px}
+.icb{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--muted);flex:none}
+@media(hover:hover){.btn:not(:disabled):hover{filter:brightness(.96)}.icb:hover{background:var(--soft);color:var(--ink)}:root[data-mode=dark] .btn:not(:disabled):hover{filter:brightness(1.12)}}
+.fld{display:grid;gap:6px;font-size:15px;font-weight:500;color:var(--muted)}
+.inp{width:100%;min-height:48px;padding:10px 14px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:500}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:36px}
+input[type=date].inp{appearance:none;-webkit-appearance:none}
+.inp:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:0;border-color:var(--brand)}
+.inp[aria-invalid=true]{border-color:var(--red)}
+.rs{position:relative;display:block}
+.rs::before{content:"₹";position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:500;pointer-events:none}
+.rs .inp{padding-left:32px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--soft)}
+.seg button{flex:1;min-height:42px;padding:6px 10px;border-radius:12px;font-size:15px;line-height:1.3;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--onbrand);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
+.chips::-webkit-scrollbar{display:none}
+.chips.fold{flex-wrap:wrap;margin:0;padding:0}
+.chip{flex:none;min-height:44px;padding:8px 14px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500;display:inline-flex;gap:7px;align-items:center}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.dot{width:14px;height:14px;clip-path:var(--khatam);background:var(--c);flex:none}
+.chip[aria-pressed=true] .dot{background:currentColor}
+.inp::placeholder{color:var(--muted);opacity:.85}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.5;background:var(--soft)}
+.note.wrap svg{flex:none}.vs{display:grid;gap:3px}.vs p{display:flex;justify-content:space-between;gap:10px}.vs b{font-weight:700;white-space:nowrap}
+.note svg{width:20px;height:20px;margin-top:1px}
+.note.warn{background:var(--amber-b);color:var(--amber-t)}.note.bad{background:var(--red-b);color:var(--red-t)}.note.ok{background:var(--good-b);color:var(--good-t)}
+.tag{font-size:14px;line-height:1.35;font-weight:600;padding:4px 9px;border-radius:9px;background:var(--soft);color:var(--muted);display:inline-flex;gap:5px;align-items:center}
+.tag svg{width:14px;height:14px;stroke-width:2.4}
+.tag.ok{background:var(--good-b);color:var(--good-t)}.tag.warn{background:var(--amber-b);color:var(--amber-t)}.tag.bad{background:var(--red-b);color:var(--red-t)}
+.bar{height:10px;border-radius:6px;background:color-mix(in srgb,var(--c,var(--brand)) 17%,var(--card));overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:6px;background:var(--c,var(--brand));transition:width .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.bar.warn>i{background:var(--amber)}.bar.bad>i{background:var(--red)}
+.ico{width:50px;height:50px;clip-path:var(--khatam);display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 15%,var(--card));color:color-mix(in srgb,var(--c) 80%,var(--ink))}
+.switch{width:54px;height:32px;border-radius:16px;background:var(--field2);position:relative;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+[aria-pressed=true]>.switch{background:var(--savings)}[aria-pressed=true]>.switch::after{transform:translateX(22px)}
+/* ---------- ഡാഷ്ബോർഡ് മുകൾഭാഗം ---------- */
+.hero{background:var(--field);position:relative}
+.hero::after{content:"";display:block;height:16px;background:var(--band) center/44px 16px repeat-x;margin-top:-4px;padding-bottom:4px}
+.bar1{position:sticky;top:0;z-index:12}.bar1 .heroin{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;min-height:60px}.bar1 h1{font-size:23px}.bar1 .month b{font-size:17px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:2px 8px;flex-wrap:wrap}.logo{display:flex;align-items:baseline;gap:9px;font-size:22px}.logo .ar{color:#F2D48C;font-size:19px}
+.wallcard{border-radius:20px;padding:14px;display:grid;gap:8px;grid-template-rows:1fr auto}
+.heroin{max-width:1120px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 20px;display:grid;gap:16px}
+.hero .mute{color:var(--muted)}
+.hero .icb{color:var(--ink)}
+.month{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.month b{font-weight:600;font-size:17px;text-align:center}
+.month .today{font-size:14px;font-weight:600;min-height:44px;padding:0 10px;color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.left{font-size:clamp(38px,11vw,54px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
+.left.neg{color:var(--red-t)}
+.money2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.money2 .inp{border-color:var(--line);font-weight:600;font-size:17px}
+.hero .fld{color:var(--muted)}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.trio dt{font-size:15px}.trio dd{margin:0;font-weight:600;font-size:18px}
+/* ശമ്പള ഭിത്തി: വീതി = വിഹിതം, ഉയരം = ഉപയോഗിച്ചത്, വര = ഇന്നത്തെ ദിവസം */
+.wall{display:flex;gap:3px;height:190px}
+.wall .grp{display:flex;gap:3px;position:relative}
+.col{display:flex;flex-direction:column;gap:6px;align-items:stretch;overflow:hidden}
+.col .tank{flex:1;border-radius:9px;background:color-mix(in srgb,var(--c) 15%,var(--card));position:relative;overflow:hidden;display:block}
+.col .tank i{position:absolute;inset:auto 0 0 0;background:var(--c);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.col .tank i.bad{background:var(--red)}
+.col span{height:42px;display:grid;justify-items:center;align-content:start;font-size:14px;line-height:1.3;font-weight:600;gap:1px}
+.col svg{width:20px;height:20px}
+.today-line{position:absolute;left:-3px;right:0;border-top:2px dashed var(--ink);pointer-events:none;height:0}
+.today-line em{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:14px;line-height:1.3;font-weight:600;background:var(--ink);color:var(--card);padding:2px 7px;border-radius:7px;white-space:nowrap}
+.today-line.hi em{bottom:auto;top:4px}
+/* ---------- ഡാഷ്ബോർഡ് കാർഡുകൾ ---------- */
+.dash{display:grid;gap:16px}
+.stack{display:contents}
+.pyf{display:grid;gap:10px}
+.pyf button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border:1px solid var(--line);border-radius:16px;width:100%}
+.pyf button[aria-pressed=true]{background:var(--good-b);border-color:transparent}
+.cats{display:grid;gap:12px}
+.cat{padding:16px;gap:12px}
+.cat .head{display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+.cat .big{font-size:21px;font-weight:700;line-height:1.2;text-align:right}
+.trip{display:flex;justify-content:space-between;gap:10px;font-size:15px;flex-wrap:wrap}
+.trip b{font-weight:600}
+.chev{transition:transform .2s;color:var(--muted)}.chev.up{transform:rotate(180deg)}
+.subs{display:grid;border-top:1px solid var(--line)}
+.sub{padding:12px 0;display:grid;gap:7px;border-bottom:1px solid var(--line)}
+.sub .bar{height:6px}
+.pacebar{position:relative;padding-top:26px}
+.pacebar .bar{height:14px;border-radius:7px;margin-top:5px}
+.pacebar .mk{position:absolute;top:0;bottom:0;border-left:2px dotted var(--muted);font-size:14px;line-height:1.3;color:var(--muted)}
+.pacebar .mk span{position:absolute;right:6px;white-space:nowrap}
+.pr{display:flex;justify-content:space-between;font-size:15px;gap:8px;margin-top:10px}
+.goal{display:flex;gap:16px;align-items:center}
+.goal svg{width:104px;height:104px;flex:none}
+.year{display:grid;gap:10px}
+.year .tot{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.split2{display:flex;height:16px;gap:2px}.split2 i{background:var(--c);transition:flex-grow .4s}.split2 i:first-child{border-radius:8px 3px 3px 8px}.split2 i:last-child{border-radius:3px 8px 8px 3px}
+.chart{display:grid;gap:4px}
+.crow{display:grid;gap:6px;text-align:left;width:100%;padding:9px 10px;border-radius:13px;border:1px solid transparent}
+.crow[aria-pressed=true]{background:var(--soft);border-color:var(--line)}
+.crow .tr{display:grid;gap:2px}
+.crow .tr i{display:block;height:9px;border-radius:0 4px 4px 0;background:var(--c);min-width:2px;transition:width .5s}
+.crow .tr i.plan{background:color-mix(in srgb,var(--c) 34%,var(--card))}
+.crow .tr i.bad{background:var(--red)}
+.lg{display:flex;gap:16px;font-size:15px;flex-wrap:wrap}.lg span{display:flex;gap:7px;align-items:center}
+.lg i{width:18px;height:9px;border-radius:0 4px 4px 0;background:var(--muted)}.lg i.plan{opacity:.38}
+.donut{display:grid;gap:12px;justify-items:center}
+.donut svg{width:min(100%,250px);height:auto}
+.donut path{cursor:pointer;transition:opacity .2s}
+.donut text{text-anchor:middle;fill:var(--ink);font-weight:700}
+.donut text.s{fill:var(--muted);font-weight:500}
+.legend{display:grid;gap:2px;width:100%}
+.legend button{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 10px;border-radius:11px;text-align:left;font-size:15px}
+.legend button[aria-pressed=true]{background:var(--soft)}
+.roll{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+/* ---------- എൻട്രി ഫോം ---------- */
+.form{display:grid;gap:16px}
+.amt{display:grid;gap:8px}
+.amt .rs::before{font-size:26px;left:16px}
+.amt .inp{font-size:30px;font-weight:700;min-height:68px;padding-left:46px;border-radius:17px;letter-spacing:-.01em}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cgrid button{display:flex;gap:9px;align-items:center;min-height:52px;padding:7px 10px;border-radius:14px;border:1px solid var(--line);font-size:15px;line-height:1.3;font-weight:500;text-align:left}
+.cgrid button svg{color:color-mix(in srgb,var(--c) 85%,var(--ink))}
+.cgrid button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));box-shadow:inset 0 0 0 1px var(--c);font-weight:600}
+.cgrid button:last-child:nth-child(odd){grid-column:1/-1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--red-t);font-size:15px;font-weight:500}
+[data-mode=dark] .macro i{color:#0B1511}
+/* ---------- വോയിസ് ---------- */
+.vmic{display:grid;justify-items:center;gap:12px;text-align:center;padding:4px 0}
+.vmic button{width:116px;height:116px;clip-path:var(--khatam);background:var(--brand);color:var(--onbrand);display:grid;place-items:center}
+.vmic.small button{width:84px;height:84px}.vmic svg{width:38px;height:38px}.vmic.on button{animation:pulse 1.5s ease-in-out infinite}
+.vmic .said{font-size:20px;line-height:1.5;font-family:var(--head);font-weight:500}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.vlist{display:grid;gap:10px}.vrow{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+textarea.inp{resize:vertical;line-height:1.5}
+/* ---------- ചരിത്രം ---------- */
+.sumbar{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--lift)}
+.sumbar div{background:var(--card);padding:13px 16px}.sumbar b{display:block;font-size:18px;font-weight:700}
+.sumbar .key{background:var(--gold-b);color:var(--gold-t)}
+.search{position:relative}.search svg{position:absolute;left:14px;top:13px;color:var(--muted)}.search .inp{padding-left:46px}
+.day{display:flex;justify-content:space-between;padding:16px 2px 8px;font-family:var(--head);font-size:15px;font-weight:600;color:var(--muted)}
+.ent{display:grid;grid-template-columns:50px 1fr auto;gap:2px 12px;align-items:center;padding:12px 4px 12px 14px;border-bottom:1px solid var(--line)}
+.ent:last-child{border:0}
+.ent .a{font-weight:700;text-align:right;padding-right:10px}
+.ent .ops{display:flex;justify-content:flex-end}
+.ent .ops .icb{height:40px}
+.list{padding:0;gap:0;overflow:hidden}
+.empty{text-align:center;padding:36px 20px;justify-items:center}
+/* ---------- താരതമ്യം ---------- */
+input[type=range]{width:100%;height:44px;accent-color:var(--brand);margin:0}
+.sbx{display:grid;gap:0}
+.sbx li{display:grid;grid-template-columns:50px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sbx .r{text-align:right}
+.rules{display:grid;gap:14px}
+.macro{display:flex;gap:2px;height:46px}
+.macro i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#fff;background:var(--c);transition:flex-grow .4s;overflow:hidden}
+.macro i:first-child{border-radius:12px 3px 3px 12px}.macro i:last-child{border-radius:3px 12px 12px 3px}
+.mtable{width:100%;border-collapse:collapse;font-size:15px}
+.mtable th{font-weight:500;color:var(--muted);text-align:right;padding:4px 0 6px 8px;font-size:14px}
+.mtable td{padding:7px 0 7px 8px;text-align:right;border-top:1px solid var(--line);font-weight:600}
+.mtable th:first-child,.mtable td:first-child{text-align:left;padding-left:0;font-weight:500}
+.mtable td:first-child span{display:flex;gap:7px;align-items:center}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.win{background:var(--field);border-color:transparent}
+.win .btn.pri{background:#F5E6BD;color:#0F4C3A}
+.win .figure{font-size:clamp(28px,8vw,38px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.q{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.q:first-of-type{border:0;padding-top:0}
+/* ---------- സെറ്റിങ്സ് ---------- */
+.srow{display:grid;grid-template-columns:50px 1fr 128px;gap:10px;align-items:center}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.step button{width:40px;height:46px;font-size:20px;font-weight:600;flex:none}
+.step input{width:100%;border:0;background:none;text-align:center;font-weight:700;font-size:16px;height:46px;padding:0;outline-offset:-3px}
+.srow.ro{grid-template-columns:50px 1fr auto}
+.subed{display:grid;grid-template-columns:132px 1fr 44px;gap:8px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.ck{display:flex;gap:9px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.subed>.inp{grid-column:1/3}.subed>.rs{grid-row:2;grid-column:1}.subed>.ck{grid-row:2;grid-column:2/4}
+.ck input{width:20px;height:20px;accent-color:var(--brand);flex:none;margin:0}
+.btns{display:grid;gap:10px}
+ol.how{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px}
+/* ---------- ഡയലോഗ്, ടോസ്റ്റ്, ബാനർ ---------- */
+dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(5,20,14,.6)}
+dialog[open]{animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.dlg{padding:18px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:16px}
+#toast{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(152px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+#toast div{pointer-events:auto;background:var(--ink);color:var(--bg);border-radius:15px;padding:9px 10px 9px 16px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.45;min-height:48px;max-width:440px;animation:up .2s;box-shadow:var(--shadow)}
+#toast button{font-weight:700;min-height:40px;padding:0 10px;text-decoration:underline;text-underline-offset:3px;flex:none}
+#banner:empty{display:none}
+#banner{position:relative;background:var(--amber-b);color:var(--amber-t);font-size:15px}
+#banner>div{max-width:1120px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+#banner p{flex:1 1 240px}
+#banner button{font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+.card.list{padding:0}
+.pyf [aria-pressed=true] .ico{background:var(--card)}
+/* ---------- വലിയ സ്ക്രീൻ ---------- */
+@media(min-width:620px){
+  dialog{width:520px;margin:auto;border-radius:24px}
+  .cats{grid-template-columns:1fr 1fr}.cat[data-c=household]{grid-column:1/-1}
+  .trio{grid-template-columns:auto auto;justify-content:start;gap:8px 36px}
+  .cgrid{grid-template-columns:1fr 1fr 1fr}.cgrid button:last-child:nth-child(odd){grid-column:auto}
+  .btns{grid-template-columns:1fr 1fr}.pyf{grid-template-columns:1fr 1fr}
+  .sumbar{grid-template-columns:repeat(4,1fr)}
+  .card:not(.list){padding:22px}.chips{margin:0 -22px;padding:2px 22px}
+  .ent .ops{grid-column:auto}
+}
+@media(min-width:700px){
+  .heroin{padding:14px 24px 22px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 28px}.heroin .toprow{grid-column:1/-1}
+  .wall{height:100%;min-height:210px}.heroL{align-content:space-between}.page{padding:22px 24px 0}
+}
+@media(min-width:960px){
+  body{padding-left:236px}
+  #view{padding-bottom:110px}
+  #nav{inset:0 auto 0 0;width:236px;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:22px 14px}
+  #nav .brand{display:flex;gap:12px;align-items:center;font-weight:700;font-size:23px;line-height:1.2;padding:0 10px 20px}#nav .brand .ar{display:block;color:var(--gold-t);font-size:18px}
+  #nav .brand img{width:46px;height:46px;border-radius:13px}
+  #nav a{flex:none;flex-direction:row;gap:12px;padding:10px 12px;font-size:15px;text-align:left}
+  #fab{right:28px;bottom:28px}#micfab{right:98px;bottom:28px}
+  #toast{left:264px;right:180px;bottom:32px}
+  .page{padding:28px 32px 0}
+  .heroin{padding:18px 32px 28px;grid-template-columns:minmax(300px,5fr) 7fr;gap:14px 44px}
+  .heroin .toprow{grid-column:1/-1;justify-content:flex-start}.toprow .logo{display:none}
+  .wall{height:100%;min-height:230px}
+  .heroL{display:grid;gap:18px;align-content:space-between}
+  .dash{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
+  .stack{display:grid;gap:16px}
+  .dash>.wide{grid-column:1/-1}
+  .rules{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .cols>.stack{align-content:start}
+}
+@media(max-width:959px){
+  .cols,.cols>.stack{display:grid;gap:16px}
+  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}
+}
+.heroL{display:grid;gap:16px}
+@media(max-width:380px){.srow{grid-template-columns:1fr 122px}.srow .ico{display:none}}
+@media(prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="banner" data-app></div>
+<main id="view" data-app></main>
+<nav id="nav" data-app></nav>
+<button id="fab" type="button" data-app hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button id="micfab" type="button" data-app hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/></svg></button>
+<dialog id="voice" aria-labelledby="voice-t" data-app></dialog>
+<dialog id="sheet" aria-labelledby="sheet-t" data-app></dialog>
+<dialog id="ask" data-app></dialog>
+<div id="toast" role="status" aria-live="polite" data-app></div>
+<input id="file" type="file" accept=".json,application/json" hidden data-app>
+<script data-app>
+'use strict';
+/* വീതം: 20-10-10-15-45 ശമ്പള ബജറ്റ് ആപ്പ്. പുറമെയുള്ള ലൈബ്രറികളൊന്നുമില്ല. */
+/* =====================================================================
+   1. ഭാഷ (i18n): [മലയാളം, English]
+   ===================================================================== */
+const TXT = {
+  app: ['വീതം', 'Veetham'], appTitle: ['വീതം: ശമ്പള ബജറ്റ്', 'Veetham: salary budget'],
+  navHome: ['ഡാഷ്‌ബോർഡ്', 'Dashboard'], navAdd: ['ചേർക്കുക', 'Add'], navHistory: ['ചരിത്രം', 'History'], navCompare: ['താരതമ്യം', 'Compare'], navSetup: ['സെറ്റിങ്സ്', 'Settings'],
+  savings: ['സേവിങ്സ്', 'Savings'], emergency: ['എമർജൻസി ഫണ്ട്', 'Emergency fund'], travel: ['യാത്ര / പെട്രോൾ', 'Travel / fuel'], personal: ['സ്വന്തം ചെലവ്', 'Personal'], household: ['വീട്ടു ചെലവ്', 'Household'],
+  savingsD: ['ദീർഘകാല സമ്പാദ്യം, നിക്ഷേപം', 'Long-term savings and investments'], emergencyD: ['ചികിത്സ, അപ്രതീക്ഷിത ആവശ്യങ്ങൾ', 'Medical and unexpected needs'], travelD: ['ഇന്ധനം, നിത്യയാത്ര, വാഹനം', 'Fuel, commute, vehicle'], personalD: ['പുറത്തെ ഭക്ഷണം, യാത്ര, ഹോബി', 'Eating out, trips, hobbies'], householdD: ['വാടക, EMI, പലചരക്ക്, ബില്ലുകൾ', 'Rent, EMI, groceries, bills'],
+  prevM: ['കഴിഞ്ഞ മാസം', 'Previous month'], nextM: ['അടുത്ത മാസം', 'Next month'], thisM: ['ഈ മാസം', 'This month'],
+  salary: ['പ്രതിമാസ ശമ്പളം', 'Monthly salary'], extra: ['അധിക വരുമാനം', 'Extra income'], income: ['ആകെ വരുമാനം', 'Total income'],
+  leftNow: ['ഇനി ബാക്കിയുള്ളത്', 'Left this month'], setAside: ['നീക്കിവെച്ചത്', 'Set aside'], spent: ['ചെലവഴിച്ചത്', 'Spent'], left: ['ബാക്കി', 'Left'], over: ['അധികം', 'over'],
+  wallAria: ['ഓരോ വിഭാഗത്തിന്റെയും വിഹിതവും ഉപയോഗവും', 'Share and use of each category'],
+  wallHelp: ['വീതി ശമ്പളത്തിലെ വിഹിതം, ഉയരം ഇതുവരെ ഉപയോഗിച്ചത്.', 'Width is the share of income, height is how much is used.'],
+  dayTag: ['ദിവസം {d}/{n}', 'Day {d}/{n}'],
+  welcome: ['ശമ്പളം മുകളിൽ നൽകുക, സേവിങ്സ് മാറ്റിവെക്കുക, പിന്നെ മൈക്ക് അമർത്തി ചെലവുകൾ പറയുക, അല്ലെങ്കിൽ + അമർത്തി എഴുതുക.', 'Enter your salary above, set savings aside, then tap the mic and say what you spent, or tap + to type it.'],
+  loadSample: ['സാമ്പിൾ ഡാറ്റ ലോഡ് ചെയ്യുക', 'Load sample data'], clearSample: ['സാമ്പിൾ ഡാറ്റ നീക്കുക', 'Remove sample data'],
+  sampleOn: ['ഇപ്പോൾ കാണുന്നത് സാമ്പിൾ ഡാറ്റയാണ്.', 'You are looking at sample data.'],
+  pyfT: ['ആദ്യം നിങ്ങൾക്കായി മാറ്റിവെക്കുക', 'Pay yourself first'], pyfS: ['ശമ്പളം കിട്ടിയ ഉടൻ ഒരു ടാപ്പിൽ രേഖപ്പെടുത്താം.', 'Record it in one tap on payday.'],
+  pyfDone: ['{x} മാറ്റിവെച്ചു', '{x} set aside'], pyfTodo: ['{x} മാറ്റിവെക്കാനുണ്ട്', '{x} to set aside'], pyfNone: ['ഈ ബജറ്റിൽ വിഹിതമില്ല', 'No share in this budget'],
+  pyfManual: ['ഇത് എൻട്രിയായി ചേർത്തതാണ്. മാറ്റാൻ ചരിത്രത്തിൽ നോക്കുക.', 'This was added as an entry. Edit it in History.'],
+  paceT: ['ചെലവിന്റെ വേഗത', 'Spending pace'], paceDay: ['{n}-ൽ {d}-ാം ദിവസം', 'Day {d} of {n}'],
+  paceTime: ['കടന്നുപോയ ദിവസങ്ങൾ', 'Days gone'], paceSpend: ['ചെലവായ ബജറ്റ്', 'Budget spent'], pace20: ['20-ാം തീയതി', '20th'],
+  paceNone: ['ഈ മാസം ഇതുവരെ ചെലവൊന്നും ചേർത്തിട്ടില്ല.', 'No spending added this month yet.'],
+  paceEarly: ['മാസം തുടങ്ങിയിട്ടേ ഉള്ളൂ. മൂന്നാം ദിവസം മുതൽ പണം തീരുന്ന തീയതി കണക്കാക്കും.', 'The month has just begun. A run-out date appears from day 3.'],
+  paceBad: ['ഈ വേഗതയിൽ പോയാൽ {x}-ന് പണം തീരും, അതായത് 20-ാം തീയതിക്ക് മുമ്പ്. ദിവസം {y}-ൽ താഴെ നിർത്തിയാൽ മാസാവസാനം വരെ എത്തും.', 'At this pace the money runs out on {x}, before the 20th. Keep it under {y} a day to reach month end.'],
+  paceWarn: ['ഈ വേഗതയിൽ {x}-ന് പണം തീരും. ദിവസം {y}-ൽ താഴെ നിർത്തുക.', 'At this pace the money runs out on {x}. Keep it under {y} a day.'],
+  paceOk: ['ഈ വേഗതയിൽ മാസാവസാനം വരെ പണം തികയും. ഇനി ദിവസം {y} വരെ ചെലവാക്കാം.', 'At this pace the money lasts the month. You can spend up to {y} a day.'],
+  paceOver: ['ചെലവിനുള്ള തുക തീർന്നു. {x} അധികം ചെലവായി.', 'The spending budget is used up, {x} over.'],
+  paceGone: ['ചെലവിനുള്ള തുക മുഴുവൻ ഉപയോഗിച്ചു.', 'The spending budget is fully used.'],
+  pacePastOk: ['ഈ മാസം കഴിഞ്ഞു. ചെലവിനുള്ളതിൽ {x} മിച്ചം വന്നു.', 'This month is over, with {x} of the spending budget left.'],
+  paceRan: ['{x}-ന് ചെലവിനുള്ള തുക കടന്നു.', 'The spending budget ran out on {x}.'],
+  paceFuture: ['ഈ മാസം തുടങ്ങിയിട്ടില്ല.', 'This month has not started.'],
+  paceFixed: ['സ്ഥിരം തുകകൾ ({x}) മാറ്റിനിർത്തി, ദിവസേനയുള്ള ചെലവ് നോക്കിയാണ് തീയതി കണക്കാക്കുന്നത്.', 'The date uses day-to-day spending only; fixed amounts ({x}) are kept apart.'],
+  catsT: ['5 വിഭാഗങ്ങൾ', 'Five categories'], alloc: ['വിഹിതം', 'Allocated'], deposited: ['മാറ്റിവെച്ചത്', 'Set aside'], toGo: ['ഇനി വേണ്ടത്', 'Still to go'], usedFrom: ['ഇതിൽ നിന്ന് എടുത്തത്', 'Taken out'], movedOut: ['സേവിങ്സിലേക്ക് മാറ്റിയത്', 'Moved to savings'], balance: ['ആകെ ശേഖരം', 'Total balance'],
+  st80: ['80% കടന്നു', 'Past 80%'], st100: ['മുഴുവൻ ഉപയോഗിച്ചു', 'Fully used'], stOver: ['പരിധി കടന്നു', 'Over budget'], stDone: ['പൂർത്തിയായി', 'Done'],
+  showSubs: ['ഉപവിഭാഗങ്ങൾ കാണുക', 'Show subcategories'], hideSubs: ['ഉപവിഭാഗങ്ങൾ മറയ്ക്കുക', 'Hide subcategories'],
+  planned: ['കരുതിയത്', 'Planned'], actual: ['യഥാർത്ഥം', 'Actual'], noPlan: ['സ്ഥിരതുക ഇല്ല', 'No fixed amount'], markPaid: ['അടച്ചു എന്ന് ചേർക്കുക', 'Mark as paid'], paid: ['അടച്ചു', 'Paid'], editSubs: ['ഉപവിഭാഗങ്ങൾ മാറ്റുക', 'Edit subcategories'], uncategorised: ['ഉപവിഭാഗം ഇല്ലാത്തത്', 'No subcategory'],
+  freeLeft: ['സ്ഥിരം തുകകൾ കഴിഞ്ഞ് ബാക്കി ചെലവുകൾക്ക് {x}', '{x} left for the rest after fixed amounts'],
+  wCommit: ['{names} മാത്രം വീട്ടുചെലവിന്റെ {p}% വരും. പലചരക്കിനും ബില്ലുകൾക്കും {x} മാത്രമേ ബാക്കിയുള്ളൂ.', '{names} alone take {p}% of the household budget, leaving only {x} for groceries and bills.'],
+  wPlan: ['ഉപവിഭാഗങ്ങൾക്ക് കരുതിയ ആകെ തുക ({x}) വീട്ടുചെലവ് വിഹിതത്തേക്കാൾ {y} കൂടുതലാണ്.', 'The planned subcategory total ({x}) is {y} more than the household share.'],
+  chartT: ['കരുതിയതും യഥാർത്ഥ ചെലവും', 'Planned vs actual'], bars: ['ബാർ', 'Bars'], donut: ['ഡോനട്ട്', 'Donut'], chartTap: ['വിശദാംശങ്ങൾക്ക് ഒരു വിഭാഗത്തിൽ ടാപ്പ് ചെയ്യുക.', 'Tap a category for details.'],
+  chartMore: ['കരുതിയതിനേക്കാൾ {x} കൂടുതൽ', '{x} more than planned'], chartLess: ['കരുതിയതിനേക്കാൾ {x} കുറവ്', '{x} less than planned'], chartSame: ['കരുതിയതിന് തുല്യം', 'Exactly as planned'],
+  donutHelp: ['പുറത്തെ വളയം കരുതിയത്, അകത്തെ വളയം യഥാർത്ഥം.', 'Outer ring is planned, inner ring is actual.'],
+  goalT: ['എമർജൻസി ഫണ്ട് ലക്ഷ്യം', 'Emergency fund goal'], mon: ['{n} മാസം', '{n} months'],
+  goalOf: ['{y} ലക്ഷ്യത്തിൽ {x}', '{x} of {y}'], goalWhy: ['വീട്ടുചെലവും യാത്രയും ചേർന്ന {n} മാസത്തെ തുക (മാസം {x}).', '{n} months of household and travel costs ({x} a month).'],
+  goalEta: ['മാസം {r} വീതം മാറ്റിയാൽ ലക്ഷ്യത്തിലെത്താൻ {n} മാസം കൂടി വേണം ({d}).', 'At {r} a month, {n} more months: you get there in {d}.'],
+  goalNoRate: ['ഈ ബജറ്റിൽ എമർജൻസി ഫണ്ടിന് വിഹിതമില്ല. എൻട്രിയായി ചേർക്കാം, അല്ലെങ്കിൽ സെറ്റിങ്സിൽ ശതമാനം മാറ്റാം.', 'This budget has no emergency share. Add deposits as entries or change the split in Settings.'],
+  goalDone: ['അഭിനന്ദനങ്ങൾ! {n} മാസത്തെ സുരക്ഷ നിങ്ങൾ ഉറപ്പാക്കി.', 'Congratulations! You now have {n} months of safety.'],
+  goalMove: ['ഇനി മുതൽ {p}% സേവിങ്സിലേക്ക് മാറ്റുക', 'Send this {p}% to savings from now on'],
+  goalMoved: ['{m} മുതൽ എമർജൻസി ഫണ്ടിന്റെ {p}% സേവിങ്സിലേക്ക് പോകുന്നു.', 'From {m}, the emergency {p}% goes to savings.'], goalBack: ['പഴയ വിഹിതം തിരികെ കൊണ്ടുവരിക', 'Restore the emergency share'],
+  yearT: ['ഒരു വർഷം കൊണ്ട്', 'In one year'], yearN: ['എമർജൻസി ഫണ്ട് ചെലവാക്കാതെ സൂക്ഷിച്ചാൽ. അധിക വരുമാനം ഇതിൽ ചേർത്തിട്ടില്ല.', 'If the emergency fund stays unspent. Extra income is not included.'],
+  rollT: ['മാസാവസാനത്തെ മിച്ചം', 'Month-end leftovers'], rollS: ['ശമ്പളം കൂടുമ്പോൾ യാത്രയും സ്വന്തം ചെലവും അതേ അനുപാതത്തിൽ കൂടണമെന്നില്ല. മിച്ചം വരുന്നത് സേവിങ്സിലേക്ക് മാറ്റാം.', 'When your salary grows, travel and personal spending need not grow with it. Move what is left to savings.'],
+  rollBtn: ['സേവിങ്സിലേക്ക് മാറ്റുക', 'Move to savings'], rollNone: ['മിച്ചമില്ല', 'Nothing left over'], rollLeft: ['{x} മിച്ചം', '{x} left over'], rollDone: ['{x} മാറ്റി', '{x} moved'], rollEarly: ['മാസം തീരാൻ {n} ദിവസം കൂടിയുണ്ട്. ഈ മിച്ചം ഇനിയും കുറയാം.', '{n} days remain this month, so this may still shrink.'],
+  addT: ['പുതിയ എൻട്രി', 'New entry'], editT: ['എൻട്രി മാറ്റുക', 'Edit entry'], presets: ['പെട്ടെന്ന് ചേർക്കാൻ', 'Quick picks'],
+  pPetrol: ['പെട്രോൾ', 'Petrol'], pGroc: ['പലചരക്ക്', 'Groceries'], pRent: ['വാടക', 'Rent'], pEmi: ['EMI', 'EMI'], pPower: ['കറന്റ് ബിൽ', 'Electricity bill'], pFood: ['പുറത്തെ ഭക്ഷണം', 'Eating out'],
+  type: ['എൻട്രി തരം', 'Entry type'], expense: ['ചെലവ്', 'Expense'], saving: ['സേവിങ്സ് നിക്ഷേപം', 'Savings deposit'], emergencyDep: ['എമർജൻസി നിക്ഷേപം', 'Emergency deposit'], transfer: ['സേവിങ്സിലേക്ക് മാറ്റം', 'Move to savings'],
+  category: ['വിഭാഗം', 'Category'], subcat: ['ഉപവിഭാഗം', 'Subcategory'], amount: ['തുക', 'Amount'], date: ['തീയതി', 'Date'], noteL: ['കുറിപ്പ് (നിർബന്ധമില്ല)', 'Note (optional)'], notePh: ['ഉദാ: അരി, പച്ചക്കറി', 'e.g. rice, vegetables'],
+  save: ['സേവ് ചെയ്യുക', 'Save'], cancel: ['വേണ്ട', 'Cancel'], close: ['അടയ്ക്കുക', 'Close'], edit: ['എഡിറ്റ്', 'Edit'], del: ['ഡിലീറ്റ്', 'Delete'], undo: ['തിരികെ', 'Undo'],
+  errAmt: ['പൂജ്യത്തിൽ കൂടുതലുള്ള ഒരു തുക നൽകുക.', 'Enter an amount above zero.'], errDate: ['ഒരു തീയതി തിരഞ്ഞെടുക്കുക.', 'Choose a date.'],
+  fromFund: ['ഇത് {c} ശേഖരത്തിൽ നിന്ന് കുറയും, മാസ ബാക്കിയിൽ നിന്നല്ല.', 'This comes out of your {c} balance, not this month’s money.'],
+  nowLeft: ['{c}: ബാക്കി {x}', '{c}: {x} left'],
+  after: ['ഇതിനു ശേഷം {c}: ബാക്കി {x}', 'After this, {c}: {x} left'], afterOver: ['ഇതിനു ശേഷം {c}: {x} അധികമാകും', 'After this, {c}: {x} over'],
+  saved: ['{x} ചേർത്തു', '{x} added'], updated: ['എൻട്രി മാറ്റി', 'Entry updated'], deleted: ['എൻട്രി ഡിലീറ്റ് ചെയ്തു', 'Entry deleted'], undone: ['പഴയപടിയാക്കി', 'Undone'],
+  histT: ['ചരിത്രം', 'History'], tIncome: ['വരുമാനം', 'Income'], tSpent: ['ആകെ ചെലവ്', 'Total spent'], tSaved: ['ആകെ സമ്പാദ്യം', 'Total saved'], tLeft: ['ബാക്കി', 'Left'],
+  searchPh: ['കുറിപ്പ്, വിഭാഗം, തുക തിരയുക', 'Search note, category or amount'], all: ['എല്ലാം', 'All'], fType: ['എൻട്രി തരം', 'Entry type'], fCat: ['വിഭാഗങ്ങൾ', 'Categories'], fSub: ['വീട്ടുചെലവ് ഉപവിഭാഗങ്ങൾ', 'Household subcategories'], clearF: ['ഫിൽട്ടർ മാറ്റുക', 'Clear filters'],
+  found: ['{n} എൻട്രികൾ, ആകെ {x}', '{n} entries, {x} in total'], emptyM: ['ഈ മാസം എൻട്രികളൊന്നുമില്ല', 'No entries this month'], emptyMs: ['+ അമർത്തി ആദ്യത്തെ ചെലവ് ചേർക്കുക.', 'Tap + to add the first one.'], emptyF: ['ഈ ഫിൽട്ടറിൽ ഒന്നും കണ്ടെത്തിയില്ല', 'Nothing matches these filters'],
+  sampleTag: ['സാമ്പിൾ', 'Sample'],
+  cmpT: ['താരതമ്യവും കാൽക്കുലേറ്ററും', 'Compare and calculate'], sbT: ['ശമ്പള കാൽക്കുലേറ്റർ', 'Salary calculator'], sbS: ['ഇവിടെ എന്ത് മാറ്റിയാലും നിങ്ങളുടെ ബജറ്റ് മാറില്ല.', 'Nothing here changes your saved budget.'], anySalary: ['ഏതെങ്കിലും പ്രതിമാസ ശമ്പളം', 'Any monthly salary'], rule: ['വിഭജന രീതി', 'Split'], mine: ['എന്റെ ബജറ്റ്', 'My budget'],
+  perM: ['മാസം', 'Month'], perY: ['വർഷം', 'Year'], aYear: ['വർഷം {x}', '{x} a year'], useSalary: ['എന്റെ ശമ്പളമായി ഉപയോഗിക്കുക', 'Use as my salary'], salarySet: ['{m} മുതൽ ശമ്പളം {x}', 'Salary is {x} from {m}'],
+  rulesT: ['മൂന്ന് രീതികൾ, ഒരേ ശമ്പളം', 'Three rules, one salary'], rulesS: ['{x} ശമ്പളം ഓരോ രീതിയിലും എങ്ങനെ പോകുന്നു.', 'Where a {x} salary goes under each rule.'],
+  needs: ['അത്യാവശ്യം', 'Needs'], wants: ['സ്വന്തം ചെലവ്', 'Wants'], safety: ['സമ്പാദ്യവും സുരക്ഷയും', 'Savings & safety'],
+  rVideo: ['വീഡിയോ നിയമം', 'Video rule'], rClassic: ['ക്ലാസിക് നിയമം', 'Classic rule'], rHybrid: ['മിശ്രിത നിയമം', 'Hybrid rule'], rCustom: ['സ്വന്തം വിഭജനം', 'Custom split'],
+  nVideo: ['45% വീട് + 10% യാത്ര, 20% സേവിങ്സ് + 10% എമർജൻസി', '45% home + 10% travel, 20% savings + 10% emergency'], nClassic: ['50% അത്യാവശ്യം, 20% സമ്പാദ്യം. എമർജൻസി ഫണ്ട് വേറെയില്ല', '50% needs, 20% savings. No separate emergency fund'], nHybrid: ['40% വീട് + 10% യാത്ര, 20% സേവിങ്സ് + 10% എമർജൻസി', '40% home + 10% travel, 20% savings + 10% emergency'],
+  winT: ['50-30-20 രീതിയേക്കാൾ കൂടുതൽ സമ്പാദ്യം', 'More saved than with 50-30-20'], winY: ['വർഷത്തിൽ {x}', '{x} a year'], winS: ['20-10-10-15-45 രീതിയിലും മിശ്രിത രീതിയിലും മാസം {x} കൂടുതൽ മാറ്റിവെക്കും. സ്വന്തം ചെലവിനുള്ളത് മാസം {a} (വീഡിയോ), {b} (മിശ്രിതം) കുറയും.', 'Both 20-10-10-15-45 and the hybrid set aside {x} more a month. Personal spending drops by {a} (video) or {b} (hybrid) a month.'],
+  vsClassic: ['50-30-20-നെ അപേക്ഷിച്ച് ഒരു വർഷം', 'Per year, compared with 50-30-20'], baseTag: ['താരതമ്യത്തിന്റെ അടിസ്ഥാനം', 'Baseline'], applied: ['ഇപ്പോഴത്തെ ബജറ്റ്', 'Current budget'],
+  pv1: ['പ്രത്യേക എമർജൻസി ഫണ്ട്', 'Separate emergency fund'], pv2: ['യാത്രയ്ക്ക് വ്യക്തമായ പരിധി', 'Clear travel limit'], cv1: ['സ്വന്തം ചെലവിന് 15% മാത്രം', 'Only 15% for wants'], cv2: ['5 കണക്കുകൾ നോക്കണം', 'Five buckets to track'],
+  pc1: ['ഓർക്കാൻ ഏറ്റവും ലളിതം', 'Simplest to remember'], pc2: ['കൂടുതൽ ജീവിതശൈലി സ്വാതന്ത്ര്യം', 'Most lifestyle freedom'], cc1: ['എമർജൻസി ഫണ്ട് വേറെയില്ല', 'No separate emergency fund'], cc2: ['സമ്പാദ്യം കുറവ്', 'Saves less'],
+  ph1: ['30% സമ്പാദ്യവും സുരക്ഷയും', '30% savings and safety'], ph2: ['സ്വന്തം ചെലവിന് 20%', '20% for wants'], ch1: ['വീട്ടുചെലവ് 40%-ൽ ഒതുക്കണം', 'Home must fit in 40%'],
+  quizT: ['എനിക്ക് ഏത് ചേരും?', 'Which one suits me?'], quizS: ['മൂന്ന് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക.', 'Answer three questions.'],
+  q1: ['3 മുതൽ 6 മാസം വരെയുള്ള എമർജൻസി ഫണ്ട് നിലവിലുണ്ടോ?', 'Do you already have a 3 to 6 month emergency fund?'], q2: ['വീട്ടുചെലവും യാത്രയും ശമ്പളത്തിന്റെ 50%-ൽ ({x}) ഒതുങ്ങുമോ?', 'Do home and travel fit within 50% of your salary ({x})?'], q3: ['യാത്രാചെലവിൽ ഏതാണ് കൂടുതൽ വേണ്ടത്?', 'What matters more in travel spending?'],
+  yes: ['ഉണ്ട്', 'Yes'], no: ['ഇല്ല', 'No'], fits: ['ഒതുങ്ങും', 'Yes'], nofit: ['ഒതുങ്ങില്ല', 'No'], strict: ['കർശന നിയന്ത്രണം', 'Strict control'], flex: ['വ്യക്തിപരമായ സൗകര്യം', 'Flexibility'],
+  best: ['നിങ്ങൾക്ക് ചേരുന്നത്', 'Best fit for you'],
+  why1: ['വീട്ടുചെലവും യാത്രയും 50%-ൽ ഒതുങ്ങാത്തതിനാൽ 55% നൽകുന്ന ഈ രീതിയാണ് പ്രായോഗികം.', 'Your needs do not fit in 50%, so this rule’s 55% is the practical choice.'], why2: ['എമർജൻസി ഫണ്ട് തയ്യാറാണ്, ചെലവ് 50%-ൽ ഒതുങ്ങും. ലളിതവും സ്വാതന്ത്ര്യമുള്ളതുമായ ഈ രീതി മതിയാകും.', 'Your safety net is ready and needs fit in 50%, so this simple, flexible rule is enough.'], why3: ['ചെലവ് 50%-ൽ ഒതുങ്ങും. അതിനാൽ 30% മാറ്റിവെച്ചുകൊണ്ട് എമർജൻസി ഫണ്ട് ആദ്യം പണിയാം.', 'Needs fit in 50%, so you can set aside 30% and build the emergency fund first.'], why4: ['ചെലവ് 50%-ൽ ഒതുങ്ങും, യാത്രയ്ക്ക് നിയന്ത്രണവും വേണം. 10% യാത്രാ പരിധിയോടെ 30% മാറ്റിവെക്കാം.', 'Needs fit in 50% and you want control, so keep travel at 10% and set aside 30%.'],
+  noteExtraStrict: ['യാത്രയ്ക്ക് 10% എന്ന പരിധി ആഴ്ചതോറും നോക്കുക.', 'Check the 10% travel limit every week.'],
+  apply: ['ഈ നിയമം എന്റെ ബജറ്റിൽ നടപ്പാക്കുക', 'Apply this rule to my budget'], applyDone: ['{m} മുതൽ {r} ബാധകമാകും', '{r} applies from {m}'],
+  setT: ['സെറ്റിങ്സ്', 'Settings'], lookT: ['ഭാഷയും തീമും', 'Language and theme'], lang: ['ഭാഷ', 'Language'], theme: ['തീം', 'Theme'], light: ['ലൈറ്റ്', 'Light'], dark: ['ഡാർക്ക്', 'Dark'],
+  splitT: ['ബജറ്റ് വിഭജനം', 'Budget split'], splitS: ['{m} മുതൽ ബാധകമാകും. കഴിഞ്ഞ മാസങ്ങൾ മാറില്ല.', 'Applies from {m}. Earlier months stay as they are.'], splitEdit: ['ശതമാനം മാറ്റുക', 'Edit percentages'], total: ['ആകെ', 'Total'], tot100: ['കൃത്യം 100%', 'Exactly 100%'], totMore: ['{x}% കൂടുതലാണ്', '{x}% too much'], totLess: ['{x}% കൂടി വേണം', '{x}% still to assign'], saveSplit: ['വിഭജനം സേവ് ചെയ്യുക', 'Save split'], mixed: ['മിശ്രിതം 50-20-30', 'Hybrid 50-20-30'],
+  subsT: ['വീട്ടുചെലവ് ഉപവിഭാഗങ്ങൾ', 'Household subcategories'], subsS: ['വാടക, EMI, ബില്ലുകൾ പോലുള്ളവയ്ക്ക് മാസത്തെ സ്ഥിരതുക നൽകാം.', 'Give rent, EMI and bills a fixed monthly amount.'], name: ['പേര്', 'Name'], fixedAmt: ['മാസത്തുക', 'Monthly amount'], isCommit: ['സ്ഥിരം ബാധ്യത', 'Fixed commitment'], addSub: ['പുതിയ ഉപവിഭാഗം ചേർക്കുക', 'Add subcategory'], newSub: ['പുതിയ ഉപവിഭാഗം', 'New subcategory'], subGone: ['{x} ഒഴിവാക്കി', '{x} removed'], subsSum: ['{y} വിഹിതത്തിൽ {x} കരുതി', '{x} planned of {y}'],
+  efT: ['എമർജൻസി ഫണ്ട്', 'Emergency fund'], target: ['ലക്ഷ്യം', 'Target'], opening: ['ഇപ്പോൾ കൈയിലുള്ള എമർജൻസി സമ്പാദ്യം', 'Emergency savings you already have'],
+  sampleT: ['സാമ്പിൾ ഡാറ്റ', 'Sample data'], sampleS: ['ആപ്പ് പരീക്ഷിക്കാൻ മൂന്ന് മാസത്തെ സാങ്കൽപ്പിക കണക്കുകൾ. നിങ്ങൾ ചേർത്ത എൻട്രികളെ ബാധിക്കില്ല.', 'Three months of made-up entries to try the app. Your own entries are not touched.'], sampleAdded: ['സാമ്പിൾ ഡാറ്റ ചേർത്തു', 'Sample data added'], sampleRemoved: ['സാമ്പിൾ ഡാറ്റ നീക്കി', 'Sample data removed'],
+  dataT: ['ബാക്കപ്പും എക്സ്പോർട്ടും', 'Backup and export'], expJson: ['JSON ബാക്കപ്പ് എടുക്കുക', 'Export JSON backup'], impJson: ['JSON ഇംപോർട്ട് ചെയ്യുക', 'Import JSON'], expCsv: ['{m} CSV എക്സ്പോർട്ട്', 'Export {m} CSV'], reset: ['എല്ലാ ഡാറ്റയും റീസെറ്റ് ചെയ്യുക', 'Reset all data'],
+  resetQ: ['എല്ലാ ഡാറ്റയും മായ്ക്കണോ?', 'Erase all data?'], resetS: ['ശമ്പളം, {n} എൻട്രികൾ, സെറ്റിങ്സ് എന്നിവയെല്ലാം മായും. ഇത് പിന്നീട് തിരിച്ചെടുക്കാനാവില്ല. ആദ്യം ഒരു JSON ബാക്കപ്പ് എടുക്കുന്നത് നല്ലതാണ്.', 'Your salary, {n} entries and settings will be erased. This cannot be reversed later, so take a JSON backup first.'], resetY: ['എല്ലാം മായ്ക്കുക', 'Erase everything'], resetDone: ['എല്ലാ ഡാറ്റയും മായ്ച്ചു', 'All data erased'],
+  impQ: ['ഈ ബാക്കപ്പ് ഉപയോഗിക്കണോ?', 'Use this backup?'], impS: ['ഫയലിൽ {n} എൻട്രികളുണ്ട്. ഇപ്പോഴുള്ള ഡാറ്റ ({k} എൻട്രികൾ) മാറ്റി പകരം ഇത് വരും.', 'The file has {n} entries. It replaces your current data ({k} entries).'], impY: ['ഇംപോർട്ട് ചെയ്യുക', 'Import'], impDone: ['{n} എൻട്രികൾ ഇംപോർട്ട് ചെയ്തു', '{n} entries imported'], impBad: ['ഇത് ഈ ആപ്പിന്റെ JSON ബാക്കപ്പ് ഫയലല്ല. മറ്റൊരു ഫയൽ തിരഞ്ഞെടുക്കുക.', 'This is not a backup from this app. Choose another file.'],
+  noCsv: ['ഈ മാസം എക്സ്പോർട്ട് ചെയ്യാൻ എൻട്രികളില്ല.', 'This month has no entries to export.'],
+  instT: ['ഫോണിൽ ആപ്പ് പോലെ ഉപയോഗിക്കാൻ', 'Use it like an app on your phone'],
+  inst1: ['താഴെയുള്ള ബട്ടണിലൂടെ HTML ഫയൽ ഡൗൺലോഡ് ചെയ്യുക. കമ്പ്യൂട്ടറിൽ അത് നേരിട്ട് Chrome-ൽ തുറന്ന് ഉപയോഗിക്കാം.', 'Download the HTML file below. On a computer you can open it straight in Chrome.'],
+  inst2: ['ഫോണിൽ ഹോം സ്ക്രീനിൽ ചേർക്കാൻ ഫയലിന് ഒരു വെബ് വിലാസം വേണം. Netlify Drop, GitHub Pages പോലുള്ള സൗജന്യ സേവനത്തിൽ ഈ ഒരൊറ്റ ഫയൽ ഇടുക.', 'To add it to a phone’s home screen the file needs a web address. Put this one file on a free host such as Netlify Drop or GitHub Pages.'],
+  inst3: ['iPhone: ആ വിലാസം Safari-യിൽ തുറന്ന് Share, പിന്നെ “Add to Home Screen”.', 'iPhone: open that address in Safari, tap Share, then “Add to Home Screen”.'],
+  inst4: ['Android: Chrome-ൽ തുറന്ന് ⋮ മെനു, പിന്നെ “Add to Home screen”.', 'Android: open it in Chrome, tap the ⋮ menu, then “Add to Home screen”.'],
+  instN: ['ഡാറ്റ ഈ ഉപകരണത്തിലെ ബ്രൗസറിൽ മാത്രമാണ് സൂക്ഷിക്കുന്നത്. മറ്റൊരു ഫോണിലേക്ക് മാറ്റാൻ JSON ബാക്കപ്പ് ഉപയോഗിക്കുക. പല ഉപകരണങ്ങളിൽ ഒരേസമയം ഉപയോഗിക്കാനുള്ള ക്ലൗഡ് സിങ്ക് പിന്നീട് ചേർക്കാം.', 'Your data stays in this browser on this device. Use the JSON backup to move it to another phone. Cloud sync across devices can be added later.'],
+  dlHtml: ['HTML ഫയൽ ഡൗൺലോഡ് ചെയ്യുക', 'Download the HTML file'],
+  banner: ['ഈ വിൻഡോയിൽ ഡാറ്റ സ്ഥിരമായി സേവ് ആകില്ല. അടയ്ക്കുന്നതിന് മുമ്പ് ബാക്കപ്പ് എടുക്കുക.', 'This window cannot keep your data. Take a backup before closing it.'], bJson: ['JSON ബാക്കപ്പ്', 'JSON backup'], bHtml: ['HTML ഫയൽ', 'HTML file'],
+  dlOk: ['{f} സേവ് ചെയ്യാൻ നൽകി', '{f} is ready to save'], copyT: ['ഇവിടെ നിന്ന് ഡൗൺലോഡ് നടന്നില്ല', 'Download did not work here'], copyS: ['ഉള്ളടക്കം കോപ്പി ചെയ്ത് {f} എന്ന പേരിൽ സേവ് ചെയ്യുക.', 'Copy the contents and save them as {f}.'], copy: ['കോപ്പി ചെയ്യുക', 'Copy'], copied: ['കോപ്പി ചെയ്തു', 'Copied'], copyFail: ['ടെക്സ്റ്റ് തിരഞ്ഞെടുത്ത് കോപ്പി ചെയ്യുക', 'Select the text and copy it'],
+  saveFail: ['ഡാറ്റ സേവ് ചെയ്യാനായില്ല. ഒരു JSON ബാക്കപ്പ് എടുക്കുക.', 'Could not save. Take a JSON backup.'],
+  vTitle: ['പറഞ്ഞു ചേർക്കുക', 'Add by voice'], vStart: ['മൈക്ക് അമർത്തി പറയുക', 'Tap the mic and speak'], vStop: ['നിർത്തുക', 'Stop'], vSpeak: ['കേൾക്കുന്നു, പറഞ്ഞോളൂ', 'Listening, go ahead'], vMore: ['ഇനിയും ചേർക്കാൻ മൈക്ക് അമർത്തുക', 'Tap the mic to add more'],
+  vHeard: ['കേട്ടത്:', 'Heard:'], vAdded: ['ചേർത്തു', 'Added'], vWhich: ['ഇത് ഏത് വിഭാഗത്തിലാണ്?', 'Which category is this?'], vBig: ['തുക ശരിയാണ്, ചേർക്കുക', 'Amount is right, add it'], vSalary: ['ശമ്പളമായി മാറ്റുക', 'Set as my salary'],
+  vEg: ['ഒരു തവണ പല ചെലവുകൾ പറയാം. ഉദാഹരണം:', 'You can say several at once. For example:'], vEgMl: ['“പെട്രോളിന് അഞ്ഞൂറ് രൂപ, പച്ചക്കറിക്ക് മുന്നൂറ്”<br>“ഇന്നലെ കറന്റ് ബിൽ 1,850 അടച്ചു”<br>“സേവിങ്സിലേക്ക് അയ്യായിരം മാറ്റി”', '“പെട്രോളിന് അഞ്ഞൂറ് രൂപ, പച്ചക്കറിക്ക് മുന്നൂറ്”'], vEgEn: ['“Petrol 500, chicken 300”<br>“Yesterday electricity bill 1850”<br>“Savings five thousand”', '“Petrol 500, chicken 300”<br>“Yesterday electricity bill 1850”<br>“Savings five thousand”'],
+  vType: ['പറയാനുള്ളത് ഇവിടെ എഴുതാം', 'Or write it here'], vTypeBtn: ['എഴുതി ചേർക്കുക', 'Write it instead'], vAdd: ['ചേർക്കുക', 'Add'], vKey: ['ഈ കോളത്തിൽ തൊട്ട് ഫോൺ കീബോർഡിലെ മൈക്ക് അമർത്തിയും പറയാം.', 'You can also tap this box and use the mic on your phone keyboard.'], vKeyApple: ['ഈ കോളത്തിൽ തൊട്ട് കീബോർഡിലെ മൈക്ക് അമർത്തി ഇംഗ്ലീഷിൽ പറയാം: “petrol 500”.', 'Tap this box and use the keyboard mic in English: “petrol 500”.'],
+  vLangL: ['പറയുന്ന ഭാഷ', 'Spoken language'], vApple: ['iPhone, iPad എന്നിവയിൽ Apple മലയാളം സംസാരം തിരിച്ചറിയുന്നില്ല. “petrol 500” പോലെ ഇംഗ്ലീഷ് വാക്കുകളിൽ പറയുക.', 'Apple does not recognise spoken Malayalam on iPhone and iPad. Use English words such as “petrol 500”.'], vPriv: ['ശബ്ദം അക്ഷരമാക്കാൻ നിങ്ങളുടെ ബ്രൗസർ അത് Google-നോ Apple-നോ അയച്ചേക്കാം. ആപ്പ് ശബ്ദം സൂക്ഷിക്കുന്നില്ല.', 'Your browser may send the audio to Google or Apple to turn it into text. The app keeps no audio.'],
+  vSilent: ['ഒന്നും കേട്ടില്ല. മൈക്ക് വീണ്ടും അമർത്തി പറയുക.', 'Nothing was heard. Tap the mic and try again.'], vNoAmt: ['തുക മനസ്സിലായില്ല. താഴെ തിരുത്തി ചേർക്കുക, അല്ലെങ്കിൽ വീണ്ടും പറയുക.', 'No amount was found. Correct the text below or speak again.'], vDenied: ['ഇവിടെ മൈക്ക് ഉപയോഗിക്കാൻ അനുവാദമില്ല. അനുവാദം നൽകിയിട്ടും ഇത് കാണുന്നെങ്കിൽ ആപ്പ് Chrome-ൽ തുറക്കുക, അല്ലെങ്കിൽ താഴെ എഴുതുക.', 'The mic is not allowed here. If you already allowed it, open the app in Chrome, or write below.'], vNoMic: ['ഇവിടെ മൈക്ക് നേരിട്ട് ഉപയോഗിക്കാനാവില്ല. താഴെയുള്ള കോളം ഉപയോഗിക്കുക.', 'The mic cannot be used directly here. Use the box below.'], vNet: ['ശബ്ദം തിരിച്ചറിയാൻ ഇന്റർനെറ്റ് വേണം. കണക്ഷൻ നോക്കുക, അല്ലെങ്കിൽ താഴെ എഴുതുക.', 'Speech recognition needs the internet. Check the connection or write below.'], vLang: ['ഈ ഫോണിൽ ഈ ഭാഷയിലെ സംസാരം തിരിച്ചറിയുന്നില്ല. താഴെ English തിരഞ്ഞെടുത്ത് വീണ്ടും പറയുക.', 'This device does not recognise speech in this language. Choose English below and try again.'],
+  amtMinus: ['കുറയ്ക്കുക', 'Decrease'], amtPlus: ['കൂട്ടുക', 'Increase'],
+};
+const MONTHS = [
+  ['ജനുവരി','ഫെബ്രുവരി','മാർച്ച്','ഏപ്രിൽ','മേയ്','ജൂൺ','ജൂലൈ','ഓഗസ്റ്റ്','സെപ്റ്റംബർ','ഒക്ടോബർ','നവംബർ','ഡിസംബർ'],
+  ['January','February','March','April','May','June','July','August','September','October','November','December']];
+const DAYS = [['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധൻ','വ്യാഴം','വെള്ളി','ശനി'],['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']];
+const L = () => S.lang === 'en' ? 1 : 0;
+/** t('key',{x:..}) : വാചകം എടുക്കുന്നു. ഫലം esc() വഴി HTML-സുരക്ഷിതമാക്കിയതാണ്. */
+const t = (k, v = {}) => TXT[k][L()].replace(/\{(\w+)\}/g, (_, a) => esc(v[a] ?? ''));
+
+/* =====================================================================
+   2. സ്റ്റോറേജ് അഡാപ്റ്റർ
+   ആപ്പിന്റെ ബാക്കി ഭാഗങ്ങൾ storage.load() / storage.save() മാത്രമേ
+   ഉപയോഗിക്കുന്നുള്ളൂ. Phase 2-ൽ Firebase / Supabase ചേർക്കാൻ ഈ രണ്ട്
+   മെത്തേഡുകളുടെ ഉള്ളടക്കം മാത്രം മാറ്റിയാൽ മതി. ഉദാഹരണം:
+
+     async load()      { const { data } = await supabase.from('budgets')
+                           .select('state').eq('user_id', uid).single();
+                         return data?.state ?? null; }
+     async save(state) { await supabase.from('budgets')
+                           .upsert({ user_id: uid, state }); }
+
+   subscribe(cb): മറ്റൊരിടത്ത് ഡാറ്റ മാറിയാൽ cb() വിളിക്കുന്നു
+   (ഇപ്പോൾ മറ്റൊരു ടാബ്; പിന്നീട് realtime listener).
+   ===================================================================== */
+const storage = {
+  key: 'veetham.v1',
+  memory: null,          // localStorage ഇല്ലെങ്കിൽ ഉപയോഗിക്കുന്ന താൽക്കാലിക ഓർമ്മ
+  persistent: true,      // false ആയാൽ ബാനർ കാണിക്കും
+  async load() {
+    try {
+      localStorage.setItem(this.key + '.test', '1');
+      localStorage.removeItem(this.key + '.test');
+      return JSON.parse(localStorage.getItem(this.key));
+    } catch (e) {
+      if (!(e instanceof SyntaxError)) this.persistent = false;
+      return this.memory;
+    }
+  },
+  async save(state) {
+    this.memory = state;
+    try { localStorage.setItem(this.key, JSON.stringify(state)); this.persistent = true; return true; }
+    catch { this.persistent = false; return false; }
+  },
+  subscribe(cb) { addEventListener('storage', e => { if (e.key === this.key) cb(); }); },
+};
+
+/* =====================================================================
+   3. ഡാറ്റ മോഡൽ
+   ===================================================================== */
+const CATS = ['savings', 'emergency', 'travel', 'personal', 'household'];
+const SPEND = ['travel', 'personal', 'household'];
+const TYPES = ['expense', 'saving', 'emergency', 'transfer'];
+const RULES = {
+  video:   { code: '20-10-10-15-45', split: { savings: 20, emergency: 10, travel: 10, personal: 15, household: 45 }, pro: ['pv1', 'pv2'], con: ['cv1', 'cv2'] },
+  classic: { code: '50-30-20',       split: { savings: 20, emergency: 0,  travel: 10, personal: 30, household: 40 }, pro: ['pc1', 'pc2'], con: ['cc1', 'cc2'] },
+  hybrid:  { code: '50-20-30',       split: { savings: 20, emergency: 10, travel: 10, personal: 20, household: 40 }, pro: ['ph1', 'ph2', 'pv1'], con: ['ch1'] },
+};
+const ruleName = { video: 'rVideo', classic: 'rClassic', hybrid: 'rHybrid', mine: 'mine' };
+const BASE = '0000-00';                       // "എല്ലാ മാസത്തിനും" എന്നതിന്റെ തുടക്ക കീ
+const freshState = () => ({
+  app: 'veetham', v: 1, lang: 'ml', theme: null, voice: null,
+  salary: { [BASE]: 100000 },                 // മാസം → ആ മാസം മുതലുള്ള ശമ്പളം
+  split: { [BASE]: { ...RULES.video.split } },// മാസം → ആ മാസം മുതലുള്ള വിഭജനം
+  extra: {},                                  // മാസം → അധിക വരുമാനം
+  subs: [
+    { id: 'rent', name: ['വാടക', 'Rent'], fixed: 0, commit: true },
+    { id: 'emi', name: ['EMI', 'EMI'], fixed: 0, commit: true },
+    { id: 'groceries', name: ['പലചരക്ക്', 'Groceries'], fixed: 0, commit: false },
+    { id: 'bills', name: ['ബില്ലുകൾ / കറന്റ് / വെള്ളം', 'Bills & utilities'], fixed: 0, commit: false },
+    { id: 'net', name: ['ഇന്റർനെറ്റ് / ഫോൺ', 'Internet / mobile'], fixed: 0, commit: false },
+    { id: 'other', name: ['മറ്റുള്ളവ', 'Other'], fixed: 0, commit: false },
+  ],
+  ef: { months: 6, opening: 0, redirect: null },
+  entries: [],                                // {id,type,cat,sub,amount,date,note,auto?,sample?}
+  sample: null,
+});
+let S = freshState();
+
+/** ഫയലിൽ നിന്നോ സ്റ്റോറേജിൽ നിന്നോ വരുന്ന ഡാറ്റ പരിശോധിച്ച് ശരിയായ രൂപത്തിലാക്കുന്നു. */
+function normalize(raw) {
+  if (!raw || raw.app !== 'veetham' || !Array.isArray(raw.entries)) return null;
+  const s = freshState(), money = x => Math.max(0, Math.min(1e11, Math.round((+x || 0) * 100) / 100));
+  const mkOk = k => /^\d{4}-\d{2}$/.test(k), str = (x, n = 200) => String(x ?? '').slice(0, n);
+  s.lang = raw.lang === 'en' ? 'en' : 'ml';
+  s.theme = ['light', 'dark'].includes(raw.theme) ? raw.theme : null;
+  s.voice = ['ml', 'en'].includes(raw.voice) ? raw.voice : null;
+  for (const [k, v] of Object.entries(raw.salary || {})) if (mkOk(k)) s.salary[k] = money(v);
+  for (const [k, v] of Object.entries(raw.extra || {})) if (mkOk(k)) s.extra[k] = money(v);
+  for (const [k, v] of Object.entries(raw.split || {})) {
+    const p = Object.fromEntries(CATS.map(c => [c, Math.max(0, +v?.[c] || 0)]));
+    if (mkOk(k) && Math.abs(sum(CATS.map(c => p[c])) - 100) < .01) s.split[k] = p;
+  }
+  if (Array.isArray(raw.subs)) s.subs = raw.subs.filter(x => x && x.id).map(x => ({
+    id: str(x.id, 40), name: Array.isArray(x.name) ? [str(x.name[0], 60), str(x.name[1], 60)] : str(x.name, 60),
+    fixed: money(x.fixed), commit: !!x.commit, ...(x.gone ? { gone: true } : {}) }));
+  const m = +raw.ef?.months;
+  s.ef = { months: [3, 6, 12].includes(m) ? m : 6, opening: money(raw.ef?.opening),
+    redirect: raw.ef?.redirect && mkOk(raw.ef.redirect.from) ? { from: raw.ef.redirect.from, pct: +raw.ef.redirect.pct || 0 } : null };
+  s.entries = raw.entries.filter(e => e && TYPES.includes(e.type) && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && +e.amount > 0).map(e => ({
+    id: str(e.id || uid(), 40), type: e.type, date: e.date, amount: money(e.amount), note: str(e.note),
+    cat: e.type === 'saving' ? 'savings' : e.type === 'emergency' ? 'emergency' : CATS.includes(e.cat) ? e.cat : 'personal',
+    sub: e.sub ? str(e.sub, 40) : '', ...(e.auto ? { auto: true } : {}), ...(e.sample ? { sample: true } : {}) }));
+  s.sample = raw.sample && typeof raw.sample === 'object' ? { fixed: raw.sample.fixed || {}, opening: +raw.sample.opening || 0 } : null;
+  return s;
+}
+
+/* =====================================================================
+   4. സഹായ ഫങ്ഷനുകൾ
+   ===================================================================== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sum = a => a.reduce((x, y) => x + y, 0);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const pad = n => String(n).padStart(2, '0');
+const r2 = n => Math.round(n * 100) / 100;
+const inr0 = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+const inr2 = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2 });
+const num = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+const f = n => { n = r2(n) || 0; return Number.isInteger(n) ? inr0.format(n) : inr2.format(n); };
+const m$ = n => `<span class="n">${f(n)}</span>`;
+const parseAmt = s => { const n = parseFloat(String(s).replace(/[^\d.]/g, '')); return Number.isFinite(n) ? Math.min(1e11, r2(n)) : 0; };
+const pctTxt = n => num.format(r2(n)) + '%';
+/* തീയതികൾ എല്ലാം പ്രാദേശിക സമയത്തിൽ */
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const thisMonth = () => today().slice(0, 7);
+const addMonth = (m, n) => { const [y, k] = m.split('-').map(Number), i = y * 12 + k - 1 + n; return `${Math.floor(i / 12)}-${pad(i % 12 + 1)}`; };
+const daysIn = m => { const [y, k] = m.split('-').map(Number); return new Date(y, k, 0).getDate(); };
+const monthName = m => { const [y, k] = m.split('-').map(Number); return L() ? `${MONTHS[1][k - 1]} ${y}` : `${y} ${MONTHS[0][k - 1]}`; };
+const dayName = d => { const [y, k, x] = d.split('-').map(Number); return L() ? `${x} ${MONTHS[1][k - 1]}, ${DAYS[1][new Date(y, k - 1, x).getDay()]}` : `${MONTHS[0][k - 1]} ${x}, ${DAYS[0][new Date(y, k - 1, x).getDay()]}`; };
+const shortDay = (m, d) => L() ? `${d} ${MONTHS[1][+m.slice(5) - 1]}` : `${MONTHS[0][+m.slice(5) - 1]} ${d}`;
+/** കാണുന്ന മാസത്തിന് യോജിച്ച ഡിഫോൾട്ട് തീയതി */
+const dateFor = m => m === thisMonth() ? today() : m < thisMonth() ? `${m}-${pad(daysIn(m))}` : `${m}-01`;
+const subName = s => Array.isArray(s.name) ? s.name[L()] : s.name;
+const subOf = id => S.subs.find(s => s.id === id);
+const liveSubs = () => S.subs.filter(s => !s.gone);
+
+/* =====================================================================
+   5. കണക്കുകൂട്ടൽ
+   ===================================================================== */
+/** hist-ൽ m മാസത്തിന് ബാധകമായ മൂല്യം (m-നോ അതിനു മുമ്പോ ഉള്ള ഏറ്റവും പുതിയത്) */
+const effective = (hist, m) => hist[Object.keys(hist).filter(k => k <= m).sort().pop()];
+const salaryOf = m => effective(S.salary, m);
+const splitOf = m => effective(S.split, m);
+/** തുക 5 ആയി വിഭജിക്കുന്നു; റൗണ്ടിങ് വ്യത്യാസം ഏറ്റവും വലിയ വിഭാഗത്തിൽ ചേർക്കുന്നു, അതിനാൽ ആകെത്തുക കൃത്യമാണ്. */
+function divide(income, split) {
+  const a = Object.fromEntries(CATS.map(c => [c, Math.round(income * split[c] / 100)]));
+  const top = CATS.reduce((x, c) => split[c] > split[x] ? c : x);
+  a[top] = r2(a[top] + income - sum(CATS.map(c => a[c])));
+  return a;
+}
+/** ഒരു മാസത്തിന്റെ മുഴുവൻ കണക്ക് */
+function calc(m) {
+  const salary = salaryOf(m), extra = S.extra[m] || 0, income = r2(salary + extra), split = splitOf(m), alloc = divide(income, split);
+  const list = S.entries.filter(e => e.date.startsWith(m));
+  const tot = (type, cat) => r2(sum(list.filter(e => e.type === type && (!cat || e.cat === cat)).map(e => e.amount)));
+  const c = {};
+  for (const k of SPEND) {
+    const spent = tot('expense', k), moved = tot('transfer', k);
+    c[k] = { alloc: alloc[k], pct: split[k], used: spent, moved, left: r2(alloc[k] - spent - moved), ratio: alloc[k] ? spent / alloc[k] : spent ? 2 : 0 };
+  }
+  const moved = tot('transfer');
+  for (const [k, type] of [['savings', 'saving'], ['emergency', 'emergency']]) {
+    const plus = k === 'savings' ? moved : 0, direct = tot(type), used = r2(direct + plus), goal = r2(alloc[k] + plus);
+    c[k] = { alloc: goal, pct: split[k], used, direct, out: tot('expense', k), left: r2(goal - used), ratio: goal ? used / goal : used ? 1 : 0, fund: true };
+  }
+  const spent = tot('expense'), saved = r2(c.savings.used + c.emergency.used - c.savings.out - c.emergency.out);
+  return { m, salary, extra, income, split, c, list, spent, saved, left: r2(income - spent - saved) };
+}
+/** ഫണ്ടിന്റെ ആകെ ശേഖരം, m മാസത്തിന്റെ അവസാനം വരെ */
+function fundBalance(cat, m) {
+  let b = cat === 'emergency' ? S.ef.opening : 0;
+  for (const e of S.entries) if (e.date.slice(0, 7) <= m) {
+    if (e.type === 'expense') { if (e.cat === cat) b -= e.amount; }
+    else if (cat === 'savings' ? e.type !== 'emergency' : e.type === 'emergency') b += e.amount;
+  }
+  return r2(b);
+}
+/** നിറത്തിന്റെ നില: 80% മഞ്ഞ, 100% കടന്നാൽ ചുവപ്പ്. സേവിങ്സിനും എമർജൻസിക്കും 100% നല്ല കാര്യമാണ്. */
+const level = x => x.fund ? (x.ratio >= 1 && x.used ? 'ok' : '') : x.ratio > 1 ? 'bad' : x.ratio >= .8 ? 'warn' : '';
+/** ചെലവിന്റെ വേഗത. വാടക പോലുള്ള സ്ഥിരം തുകകൾ ഒഴിവാക്കി ദിവസേനയുള്ള ചെലവ് നോക്കി പണം തീരുന്ന ദിവസം കണക്കാക്കുന്നു. */
+function pace(k) {
+  const n = daysIn(k.m), now = thisMonth(), d = k.m === now ? +today().slice(8) : k.m < now ? n : 0;
+  const ex = k.list.filter(e => e.type === 'expense' && SPEND.includes(e.cat));
+  const budget = r2(sum(SPEND.map(c => k.c[c].alloc - k.c[c].moved))), spent = r2(sum(ex.map(e => e.amount)));
+  let fixedPlan = 0, fixedSpent = 0;
+  for (const s of liveSubs()) if (s.fixed) {
+    const p = sum(ex.filter(e => e.sub === s.id).map(e => e.amount));
+    fixedPlan += Math.max(s.fixed, p); fixedSpent += p;
+  }
+  const free = budget - fixedPlan, varSpent = spent - fixedSpent, r = { n, d, budget, spent, fixedPlan, left: r2(budget - spent), share: budget ? spent / budget : 0 };
+  r.daily = Math.max(0, Math.floor((free - varSpent) / Math.max(1, n - d + (d < n ? 0 : 1))));
+  if (!d) return { ...r, state: 'future' };
+  // യഥാർത്ഥത്തിൽ ബജറ്റ് കടന്ന ദിവസം
+  let run = 0, ranOn = 0;
+  for (const e of [...ex].sort((a, b) => a.date < b.date ? -1 : 1)) { run += e.amount; if (run > budget + .005) { ranOn = +e.date.slice(8); break; } }
+  if (k.m < now) return { ...r, state: ranOn ? 'pastBad' : 'pastOk', ranOn };
+  if (r.left < 0) return { ...r, state: 'over', ranOn };
+  if (!spent) return { ...r, state: 'none' };
+  if (r.left === 0) return { ...r, state: 'gone' };
+  if (d < 3 && r.share < .5) return { ...r, state: 'early' };
+  const perDay = varSpent / d, out = free <= varSpent ? d : perDay > 0 ? d + Math.floor((free - varSpent) / perDay) : Infinity;
+  return { ...r, out, state: out < 20 ? 'bad' : out < n ? 'warn' : 'ok' };
+}
+/** വാടക + EMI പോലുള്ള ബാധ്യതകളുടെ മുന്നറിയിപ്പുകൾ */
+function houseWarnings(k) {
+  const a = k.c.household.alloc, out = [], spentOn = id => sum(k.list.filter(e => e.type === 'expense' && e.sub === id).map(e => e.amount));
+  const com = liveSubs().filter(s => s.commit).map(s => ({ s, x: Math.max(s.fixed, spentOn(s.id)) })).filter(o => o.x > 0), cs = sum(com.map(o => o.x));
+  if (com.length && cs > a * .8) out.push(t('wCommit', { names: com.map(o => subName(o.s)).join(' + '), p: a ? Math.round(cs / a * 100) : 100, x: f(Math.max(0, a - cs)) }));
+  const plan = sum(liveSubs().map(s => s.fixed));
+  if (plan > a) out.push(t('wPlan', { x: f(plan), y: f(plan - a) }));
+  return out;
+}
+/** എമർജൻസി ഫണ്ട് ലക്ഷ്യം = (വീട്ടുചെലവ് + യാത്ര) × മാസങ്ങൾ */
+function goal(k) {
+  const need = Math.round(k.salary * (k.split.household + k.split.travel) / 100), target = need * S.ef.months, have = fundBalance('emergency', k.m);
+  const rate = Math.round(k.salary * k.split.emergency / 100), gap = Math.max(0, target - have);
+  return { need, target, have, rate, ratio: target ? Math.max(0, have / target) : 0, done: target > 0 && have >= target, months: rate ? Math.ceil(gap / rate) : 0 };
+}
+/** 5 വിഭാഗങ്ങളെ മൂന്ന് വലിയ വിഭാഗങ്ങളാക്കുന്നു */
+const macro = p => ({ needs: p.household + p.travel, wants: p.personal, safety: p.savings + p.emergency });
+const MACRO = [['needs', 'household'], ['wants', 'personal'], ['safety', 'savings']];
+const sameSplit = (a, b) => CATS.every(c => Math.abs(a[c] - b[c]) < .01);
+const ruleOf = p => Object.keys(RULES).find(r => sameSplit(RULES[r].split, p));
+
+/* =====================================================================
+   6. ഡാറ്റ മാറ്റുന്ന പ്രവർത്തനങ്ങൾ
+   ===================================================================== */
+let undoState = null;
+/** എല്ലാ മാറ്റങ്ങളും ഇതിലൂടെ: പഴയത് ഓർത്തുവെച്ച്, മാറ്റി, സേവ് ചെയ്ത്, വീണ്ടും വരയ്ക്കുന്നു. */
+function mutate(fn, msg, canUndo = true) {
+  const before = JSON.stringify(S);
+  fn();
+  undoState = canUndo ? before : null;
+  persist(); render();
+  if (msg) toast(msg, canUndo); else if (toastShown) hideToast();
+}
+async function persist() { const was = storage.persistent, ok = await storage.save(S); if (!ok && was) { renderBanner(); toast(t('saveFail')); } }
+function undo() { if (!undoState) return; S = JSON.parse(undoState); undoState = null; ui.splitDraft = null; persist(); render(); toast(t('undone')); }
+
+/** hist-ൽ m മുതൽ പുതിയ മൂല്യം. m-ന് മുമ്പ് എൻട്രികളൊന്നുമില്ലെങ്കിൽ തുടക്ക മൂല്യവും മാറ്റുന്നു. */
+function setFrom(hist, m, v) {
+  if (!S.entries.some(e => e.date.slice(0, 7) < m)) { for (const k in hist) if (k < m) delete hist[k]; hist[BASE] = v; delete hist[m]; }
+  else hist[m] = v;
+}
+function setSplit(m, p) {
+  for (const k in S.split) if (k > m) delete S.split[k];
+  setFrom(S.split, m, { ...p });
+  S.ef.redirect = null;
+}
+function togglePyf(cat) {
+  const k = calc(ui.month), type = cat === 'savings' ? 'saving' : 'emergency', gap = r2(k.c[cat].alloc - k.c[cat].used), auto = k.list.find(e => e.auto && e.type === type);
+  if (gap > 0) return mutate(() => {
+    if (auto) S.entries.find(e => e.id === auto.id).amount = r2(auto.amount + gap);
+    else S.entries.push({ id: uid(), type, cat, sub: '', amount: gap, date: k.m === thisMonth() ? today() : `${k.m}-01`, note: '', auto: true });
+  }, t('pyfDone', { x: f(gap) }));
+  if (auto) return mutate(() => { S.entries = S.entries.filter(e => e.id !== auto.id); });
+  toast(t('pyfManual'));
+}
+function redirectEmergency() {
+  const k = calc(ui.month), p = k.split, from = k.c.emergency.direct > 0 ? addMonth(k.m, 1) : k.m;
+  mutate(() => { setSplit(from, { ...p, savings: r2(p.savings + p.emergency), emergency: 0 }); S.ef.redirect = { from, pct: p.emergency }; }, t('goalMoved', { m: monthName(from), p: num.format(p.emergency) }));
+}
+function restoreEmergency() {
+  const { from, pct } = S.ef.redirect, m = ui.month < from ? from : ui.month;
+  mutate(() => { const p = splitOf(m), x = Math.min(pct, p.savings); setSplit(m, { ...p, savings: r2(p.savings - x), emergency: r2(p.emergency + x) }); }, t('applyDone', { m: monthName(m), r: pctTxt(pct) + ' ' + TXT.emergency[L()] }));
+}
+/* ---------- സാമ്പിൾ ഡാറ്റ ---------- */
+function loadSample() {
+  const m0 = thisMonth(), now = today(), en = L(), z = salaryOf(m0) / 1e5 || 1, amt = x => Math.max(10, Math.round(x * z / 10) * 10);
+  const rows = [ // [ദിവസം, തരം, വിഭാഗം, ഉപവിഭാഗം, തുക, കുറിപ്പ്]
+    [1, 'saving', 'savings', '', 20000, ''], [1, 'emergency', 'emergency', '', 10000, ''],
+    [1, 'expense', 'household', 'rent', 15000, ''], [2, 'expense', 'household', 'groceries', 4200, ['അരി, പലവ്യഞ്ജനം', 'Rice and staples']],
+    [3, 'expense', 'travel', '', 1500, ['പെട്രോൾ', 'Petrol']], [5, 'expense', 'household', 'emi', 9000, ['വാഹന EMI', 'Vehicle EMI']],
+    [6, 'expense', 'personal', '', 1250, ['കുടുംബത്തോടൊപ്പം ഭക്ഷണം', 'Dinner with family']], [8, 'expense', 'household', 'bills', 1850, ['കറന്റ് ബിൽ', 'Electricity bill']],
+    [9, 'expense', 'household', 'net', 999, ['ഇന്റർനെറ്റ്', 'Internet']], [11, 'expense', 'travel', '', 1800, ['പെട്രോൾ', 'Petrol']],
+    [12, 'expense', 'household', 'groceries', 2650, ['പച്ചക്കറി, മീൻ', 'Vegetables and fish']], [14, 'expense', 'personal', '', 2400, ['പുസ്തകങ്ങൾ', 'Books']],
+    [16, 'expense', 'household', 'other', 1700, ['മരുന്ന്', 'Medicine']], [18, 'expense', 'travel', '', 2100, ['വണ്ടി സർവീസ്', 'Vehicle service']],
+    [20, 'expense', 'household', 'groceries', 2300, ['പലചരക്ക്', 'Groceries']], [22, 'expense', 'personal', '', 3200, ['വാരാന്ത്യ യാത്ര', 'Weekend trip']],
+    [25, 'expense', 'travel', '', 1600, ['പെട്രോൾ', 'Petrol']], [27, 'expense', 'personal', '', 1900, ['വസ്ത്രം', 'Clothes']],
+  ], vary = [1, 1.12, .94];
+  mutate(() => {
+    for (const i of [2, 1, 0]) for (const [d, type, cat, sub, a, note] of rows) {
+      const date = `${addMonth(m0, -i)}-${pad(d)}`, flex = type === 'expense' && !['rent', 'emi', 'net'].includes(sub);
+      if (date <= now) S.entries.push({ id: uid(), type, cat, sub: subOf(sub) ? sub : '', amount: amt(a * (flex ? vary[i] : 1)), date, note: note ? note[en] : '', sample: true });
+    }
+    const fixed = { rent: amt(15000), emi: amt(9000), net: amt(999) };
+    for (const id in fixed) { const s = subOf(id); if (s && !s.gone && !s.fixed) s.fixed = fixed[id]; else delete fixed[id]; }
+    const opening = S.ef.opening ? 0 : amt(60000);
+    if (opening) S.ef.opening = opening;
+    S.sample = { fixed, opening };
+  }, t('sampleAdded'));
+}
+function clearSample() {
+  mutate(() => {
+    S.entries = S.entries.filter(e => !e.sample);
+    if (S.sample) { // ഉപയോക്താവ് മാറ്റിയിട്ടില്ലാത്ത സാമ്പിൾ തുകകൾ മാത്രം നീക്കുന്നു
+      for (const [id, v] of Object.entries(S.sample.fixed)) { const s = subOf(id); if (s && s.fixed === v) s.fixed = 0; }
+      if (S.sample.opening && S.ef.opening === S.sample.opening) S.ef.opening = 0;
+    }
+    S.sample = null;
+  }, t('sampleRemoved'));
+}
+/* ---------- ഫയലുകൾ: ബാക്കപ്പ്, CSV, HTML ---------- */
+const PRISTINE = [...document.querySelectorAll('[data-app]')].map(e => [e.parentNode === document.head, e.outerHTML]);
+/** ഈ ആപ്പിന്റെ ഡാറ്റയില്ലാത്ത, വൃത്തിയുള്ള HTML കോപ്പി */
+const appHtml = () => `<!DOCTYPE html>\n<html lang="ml">\n<head>\n${PRISTINE.filter(x => x[0]).map(x => x[1]).join('\n')}\n</head>\n<body>\n${PRISTINE.filter(x => !x[0]).map(x => x[1]).join('\n')}\n</body>\n</html>\n`;
+const hosted = () => typeof window.claude?.use === 'function';
+async function saveFile(filename, data, mime) {
+  try {
+    if (hosted()) { // പ്രിവ്യൂ വിൻഡോ: നേരിട്ടുള്ള ഡൗൺലോഡ് അനുവദിക്കില്ല, അതിനാൽ പ്ലാറ്റ്ഫോമിന്റെ വഴി
+      const d = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(r, 6000, null))]);
+      if (!d) throw 0;
+      await d.save({ filename, data });
+    } else {
+      const a = document.createElement('a'), url = URL.createObjectURL(new Blob([data], { type: mime }));
+      a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    toast(t('dlOk', { f: filename }));
+  } catch (e) { if (e?.code !== 'declined') showCopy(filename, data); }
+}
+const exportJson = () => saveFile(`veetham-backup-${today()}.json`, JSON.stringify(S, null, 2), 'application/json');
+const exportHtml = () => saveFile('veetham-budget.html', appHtml(), 'text/html');
+function exportCsv() {
+  const list = S.entries.filter(e => e.date.startsWith(ui.month)).sort((a, b) => a.date < b.date ? -1 : 1);
+  if (!list.length) return toast(t('noCsv'));
+  const cell = x => { x = String(x); if (/^[=+\-@\t]/.test(x)) x = "'" + x; return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x; }, T = k => TXT[k][L()];
+  const rows = [[T('date'), T('type'), T('category'), T('subcat'), T('amount'), L() ? 'Note' : 'കുറിപ്പ്'], ...list.map(e => [e.date, T(typeKey[e.type]), T(e.cat), e.sub && subOf(e.sub) ? subName(subOf(e.sub)) : '', e.amount, e.note])];
+  saveFile(`veetham-${ui.month}.csv`, '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n'), 'text/csv');
+}
+async function importJson(file) {
+  let s = null;
+  try { s = normalize(JSON.parse(await file.text())); } catch { }
+  if (!s) return toast(t('impBad'));
+  if (await ask(t('impQ'), t('impS', { n: s.entries.length, k: S.entries.length }), t('impY'))) mutate(() => { S = s; ui.splitDraft = null; }, t('impDone', { n: s.entries.length }));
+}
+async function resetAll() {
+  if (!await ask(t('resetQ'), t('resetS', { n: S.entries.length }), t('resetY'), true)) return;
+  const { lang, theme, voice } = S;
+  mutate(() => { S = { ...freshState(), lang, theme, voice }; ui.month = thisMonth(); ui.splitDraft = null; ui.q = ''; ui.ft = ui.fc = ui.fs = ''; }, t('resetDone'), false);
+}
+const typeKey = { expense: 'expense', saving: 'saving', emergency: 'emergencyDep', transfer: 'transfer' };
+
+/* =====================================================================
+   7. സ്ക്രീനുകൾ: ഓരോന്നും HTML സ്ട്രിങ് തിരികെ നൽകുന്നു; render() അത് നിലവിലുള്ള
+      DOM-മായി ഒത്തുനോക്കി മാറിയ ഭാഗം മാത്രം പുതുക്കുന്നു.
+   ===================================================================== */
+const ICON = {
+  savings: '<path d="M12 21v-9M12 12c0-4 2.5-6.500 7.500-6.500C19.500 10 17 12 12 12ZM12 15c0-3.200-2-5.500-6.500-5.500C5.500 13 7.500 15 12 15Z"/>',
+  emergency: '<path d="M12 3 5 6v5.500c0 4.400 2.900 7.700 7 9.500 4.100-1.800 7-5.100 7-9.500V6l-7-3ZM12 8.500v6M9 11.500h6"/>',
+  travel: '<path d="M4 20V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14M3 20h12M7 8h4M14 11h2a2 2 0 0 1 2 2v3.500a1.500 1.500 0 0 0 3 0V9l-3-3"/>',
+  personal: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9ZM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v2.500M12.500 3v2.500"/>',
+  household: '<path d="m4 11 8-7 8 7M6 9.500V20h12V9.500M10 20v-5.500h4V20"/>',
+  home: '<path d="M4 13h6V4H4v9ZM14 20h6v-9h-6v9ZM4 20h6v-3H4v3ZM14 7h6V4h-6v3Z"/>', plus: '<path d="M12 5v14M5 12h14"/>', list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  scale: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6a2.800 2.800 0 0 0 5 0L5 7ZM19 7l-2.500 6a2.800 2.800 0 0 0 5 0L19 7Z"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  prev: '<path d="m14.500 6-6 6 6 6"/>', next: '<path d="m9.500 6 6 6-6 6"/>', down: '<path d="m6 9.500 6 6 6-6"/>', pen: '<path d="m5 19 1-4L16 5l3 3L9 18l-4 1Z"/>', bin: '<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="2"/>',
+  check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', warn: '<path d="M12 4 2.800 19.500h18.400L12 4ZM12 10v4.500M12 17v.01"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', find: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/>',
+  move: '<path d="M4 8h13M13.500 4.500 17 8l-3.500 3.500M20 16H7M10.500 12.500 7 16l3.500 3.500"/>', info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.01"/>',
+};
+const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const ico = c => `<span class="ico" data-c="${c}">${ic(c)}</span>`;
+const note = (kind, html) => `<div class="note ${kind}">${ic(kind === 'ok' ? 'check' : kind === 'warn' || kind === 'bad' ? 'warn' : 'info')}<p class="grow">${html}</p></div>`;
+const seg = (act, opts, cur, label) => `<div class="seg" role="group" aria-label="${label}">${opts.map(([v, x]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${x}</button>`).join('')}</div>`;
+const rupee = (id, v, attrs, big) => `<span class="rs"><input class="inp" id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${v ? num.format(v) : ''}" placeholder="0" ${attrs}></span>`;
+
+/* ഇന്റർഫേസിന്റെ താൽക്കാലിക നില (സേവ് ചെയ്യുന്നില്ല) */
+const ui = {
+  route: 'home', month: thisMonth(), openHouse: false, chart: 'bars', sel: 'household',
+  q: '', ft: '', fc: '', fs: '', sb: { salary: 100000, rule: 'video' }, quiz: {}, splitDraft: null,
+  page: null, sheet: null, voice: null,
+};
+const blankForm = () => ({ id: null, type: 'expense', cat: 'personal', sub: '', amount: '', date: dateFor(ui.month), note: '', err: '' });
+
+const monthBar = () => `<div class="month">
+  <button class="icb" data-act="month" data-v="-1" aria-label="${t('prevM')}">${ic('prev')}</button><b aria-live="polite">${monthName(ui.month)}</b>
+  <button class="icb" data-act="month" data-v="1" aria-label="${t('nextM')}">${ic('next')}</button>
+  ${ui.month !== thisMonth() ? `<button class="today" data-act="month" data-v="0">${t('thisM')}</button>` : ''}</div>`;
+
+/** എല്ലാ പേജിലും മുകളറ്റം വരെ നീളുന്ന പച്ച ബാർ */
+const topBar = (title, extra = '') => `<header class="hero bar1"><div class="heroin"><h1>${title}</h1>${extra}</div></header>`;
+const arabic = '<span class="ar" lang="ar" dir="rtl">الميزانية</span>';   // "ബജറ്റ്"
+
+/* ---------- A. ഡാഷ്ബോർഡ് ---------- */
+function wall(k, p) {
+  const col = c => { const x = k.c[c]; return `<button type="button" class="col" data-c="${c}" data-act="jump" data-v="${c}" style="flex:${k.split[c]} 1 0" aria-label="${t(c)}: ${pctTxt(k.split[c])}, ${f(x.used)} / ${f(x.alloc)}">
+    <b class="tank"><i class="${level(x) === 'bad' ? 'bad' : ''}" style="height:${Math.min(100, x.ratio * 100).toFixed(1)}%"></i></b><span>${k.split[c] >= 7 ? ic(c) + pctTxt(k.split[c]) : ''}</span></button>`; };
+  const g = cs => { const on = cs.filter(c => k.split[c] > 0); return [on, sum(on.map(c => k.split[c]))]; };
+  const [a, aw] = g(['savings', 'emergency']), [b, bw] = g(SPEND), at = p.d / p.n;
+  return `<div class="wall" role="group" aria-label="${t('wallAria')}">${aw ? `<div class="grp" style="flex:${aw} 1 0">${a.map(col).join('')}</div>` : ''}
+    ${bw ? `<div class="grp" style="flex:${bw} 1 0">${b.map(col).join('')}${p.d && k.m === thisMonth() ? `<div class="today-line ${at > .8 ? 'hi' : ''}" style="bottom:calc(48px + (100% - 48px) * ${at.toFixed(3)})"><em>${t('dayTag', { d: p.d, n: p.n })}</em></div>` : ''}</div>` : ''}</div>`;
+}
+function paceCard(k, p) {
+  const day = d => shortDay(k.m, d), y = f(p.daily);
+  const msg = { none: ['', t('paceNone')], early: ['', t('paceEarly')], future: ['', t('paceFuture')], gone: ['warn', t('paceGone')],
+    bad: ['bad', t('paceBad', { x: day(p.out), y })], warn: ['warn', t('paceWarn', { x: day(p.out), y })], ok: ['ok', t('paceOk', { y })],
+    over: ['bad', t('paceOver', { x: f(-p.left) }) + (p.ranOn ? ' ' + t('paceRan', { x: day(p.ranOn) }) : '')],
+    pastOk: ['ok', t('pacePastOk', { x: f(p.left) })], pastBad: ['bad', t('paceRan', { x: day(p.ranOn) })] }[p.state];
+  const time = p.d / p.n * 100, used = p.share * 100;
+  return `<section class="card o3"><div class="row between wrap"><h2>${t('paceT')}</h2>${k.m === thisMonth() ? `<span class="tag">${t('paceDay', { n: p.n, d: p.d })}</span>` : ''}</div>
+    <div class="pacebar"><div class="mk" style="left:${(20 / p.n * 100).toFixed(1)}%"><span>${t('pace20')}</span></div>
+      <div class="pr"><span>${t('paceTime')}</span><b>${Math.round(time)}%</b></div><div class="bar"><i style="width:${time}%"></i></div>
+      <div class="pr"><span>${t('paceSpend')}</span><b>${Math.round(used)}%</b></div><div class="bar ${['over', 'bad', 'pastBad'].includes(p.state) ? 'bad' : ['warn', 'gone'].includes(p.state) ? 'warn' : ''}" data-c="household"><i style="width:${Math.min(100, used)}%"></i></div></div>
+    ${note(msg[0], msg[1])}${p.fixedPlan && ['bad', 'warn', 'ok'].includes(p.state) ? `<p class="sm mute">${t('paceFixed', { x: f(p.fixedPlan) })}</p>` : ''}</section>`;
+}
+function catCard(c, k) {
+  const x = k.c[c], lv = level(x), open = c === 'household' && ui.openHouse;
+  const tag = { ok: ['ok', 'check', 'stDone'], warn: ['warn', 'warn', x.ratio >= 1 ? 'st100' : 'st80'], bad: ['bad', 'warn', 'stOver'] }[lv];
+  const head = `${ico(c)}<span class="grow"><h3>${t(c)}</h3><span class="sm mute">${pctTxt(k.split[c])} · ${t('alloc')} ${m$(x.alloc)}</span></span>`;
+  const warn = c === 'household' ? houseWarnings(k).map(w => note('warn', w)).join('') : '';
+  const body = `<div class="bar ${lv === 'ok' ? '' : lv}" role="img" aria-label="${Math.round(x.ratio * 100)}%"><i style="width:${Math.min(100, x.ratio * 100)}%"></i></div>
+    <div class="trip"><span>${t(x.fund ? 'deposited' : 'spent')}<br><b>${m$(x.used)}</b></span>${tag ? `<span class="tag ${tag[0]}" style="align-self:center">${ic(tag[1])}${t(tag[2])}</span>` : ''}
+      ${x.fund && x.left === 0 && x.used ? '' : `<span style="text-align:right">${x.left < 0 ? t('over') : t(x.fund ? 'toGo' : 'left')}<br><b>${m$(Math.abs(x.left))}</b></span>`}</div>
+    ${x.moved ? `<p class="sm mute">${t('movedOut')}: ${m$(x.moved)}</p>` : ''}
+    ${x.fund && (x.out || fundBalance(c, k.m)) ? `<div class="trip mute">${x.out ? `<span>${t('usedFrom')}: ${m$(x.out)}</span>` : ''}<span>${t('balance')}: ${m$(fundBalance(c, k.m))}</span></div>` : ''}`;
+  if (c !== 'household') return `<section class="card cat" id="cat-${c}" data-c="${c}"><div class="head">${head}</div>${body}</section>`;
+  return `<section class="card cat" id="cat-${c}" data-c="${c}"><button type="button" class="head" data-act="house" aria-expanded="${open}">${head}<span class="chev ${open ? 'up' : ''}" title="${t(open ? 'hideSubs' : 'showSubs')}">${ic('down')}</span></button>${body}${warn}${open ? subList(k) : ''}</section>`;
+}
+function subList(k) {
+  const ex = k.list.filter(e => e.type === 'expense' && e.cat === 'household'), a = k.c.household.alloc, on = id => sum(ex.filter(e => e.sub === id).map(e => e.amount));
+  const subs = S.subs.filter(s => !s.gone || on(s.id)), known = new Set(subs.map(s => s.id)), loose = sum(ex.filter(e => !known.has(e.sub)).map(e => e.amount)), fixed = sum(liveSubs().map(s => s.fixed));
+  return `<div class="subs">${subs.map(s => { const u = on(s.id), base = s.fixed || a, r = base ? u / base : 0;
+    return `<div class="sub" data-k="${esc(s.id)}"><div class="row between"><b style="font-weight:500">${esc(subName(s))}</b><b class="n">${f(u)}</b></div>
+      <div class="bar ${s.fixed && r > 1.005 ? 'bad' : ''}"><i style="width:${Math.min(100, r * 100)}%"></i></div>
+      <div class="row between sm mute wrap"><span>${s.fixed ? `${t('planned')} ${m$(s.fixed)}` : t('noPlan')}</span>${s.fixed && !s.gone ? (u >= s.fixed ? `<span class="tag ok">${ic('check')}${t('paid')}</span>` : `<button class="btn slim" data-act="paid" data-v="${esc(s.id)}">${t('markPaid')}</button>`) : ''}</div></div>`; }).join('')}
+    ${loose ? `<div class="sub" data-k="_"><div class="row between"><b style="font-weight:500">${t('uncategorised')}</b><b class="n">${f(loose)}</b></div></div>` : ''}</div>
+    ${fixed && fixed <= a ? `<p class="sm mute">${t('freeLeft', { x: f(a - fixed) })}</p>` : ''}<button class="btn line full" data-act="goto" data-v="setup" data-to="set-subs">${ic('pen')}${t('editSubs')}</button>`;
+}
+function chartCard(k) {
+  const c = ui.sel, x = k.c[c], diff = r2(x.used - x.alloc), lv = level(x);
+  const detail = `<div class="note" data-c="${c}"><span class="dot" style="margin-top:6px"></span><p class="grow"><b style="font-weight:600">${t(c)}</b><br>${t('planned')} ${m$(x.alloc)}, ${t('actual').toLowerCase()} ${m$(x.used)}<br>${diff > 0 ? t('chartMore', { x: f(diff) }) : diff < 0 ? t('chartLess', { x: f(-diff) }) : t('chartSame')}</p></div>`;
+  let body;
+  if (ui.chart === 'bars') {
+    const max = Math.max(1, ...CATS.flatMap(q => [k.c[q].alloc, k.c[q].used]));
+    body = `<div class="lg sm mute"><span><i class="plan"></i>${t('planned')}</span><span><i></i>${t('actual')}</span></div><div class="chart">${CATS.map(q => { const y = k.c[q];
+      return `<button type="button" class="crow" data-c="${q}" data-act="sel" data-hover data-v="${q}" aria-pressed="${q === c}"><span class="row between sm"><span>${t(q)}</span><b style="font-weight:600">${m$(y.used)} <span class="mute" style="font-weight:400">/ ${f(y.alloc)}</span></b></span>
+        <span class="tr"><i class="plan" style="width:${y.alloc / max * 100}%"></i><i class="${level(y) === 'bad' ? 'bad' : ''}" style="width:${y.used / max * 100}%"></i></span></button>`; }).join('')}</div>`;
+  } else {
+    const ring = (key, R, r) => { const tot = sum(CATS.map(q => k.c[q][key])); let at = 0;
+      if (!tot) return `<circle cx="110" cy="110" r="${(R + r) / 2}" fill="none" stroke="var(--soft)" stroke-width="${R - r}"/>`;
+      return CATS.filter(q => k.c[q][key] > 0).map(q => { const a0 = at, a1 = at += Math.min(.9999, k.c[q][key] / tot), P = (a, d) => `${(110 + d * Math.sin(a * 2 * Math.PI)).toFixed(2)} ${(110 - d * Math.cos(a * 2 * Math.PI)).toFixed(2)}`, big = a1 - a0 > .5 ? 1 : 0;
+        return `<path data-c="${q}" data-act="sel" data-hover data-v="${q}" d="M${P(a0, R)}A${R} ${R} 0 ${big} 1 ${P(a1, R)}L${P(a1, r)}A${r} ${r} 0 ${big} 0 ${P(a0, r)}Z" fill="var(--c)" stroke="var(--card)" stroke-width="2" opacity="${(key === 'alloc' ? .42 : 1) * (q === c ? 1 : .8)}"/>`; }).join(''); };
+    const totU = sum(CATS.map(q => k.c[q].used));
+    body = `<div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="${t('chartT')}">${ring('alloc', 108, 92)}${ring('used', 88, 58)}<text x="110" y="107" font-size="20" style="font-family:var(--head)">${f(x.used)}</text><text class="s" x="110" y="127" font-size="12">/ ${f(x.alloc)}</text></svg>
+      <p class="sm mute">${t('donutHelp')}</p><div class="legend">${CATS.map(q => `<button type="button" data-c="${q}" data-act="sel" data-hover data-v="${q}" aria-pressed="${q === c}"><span class="dot"></span><span class="grow">${t(q)}</span><span class="n">${totU ? Math.round(k.c[q].used / totU * 100) : 0}% <span class="mute">/ ${pctTxt(k.split[q])}</span></span></button>`).join('')}</div></div>`;
+  }
+  return `<section class="card o7"><div class="row between wrap"><h2>${t('chartT')}</h2><div style="width:170px">${seg('chart', [['bars', t('bars')], ['donut', t('donut')]], ui.chart, t('chartT'))}</div></div><div data-k="${ui.chart}" style="display:grid;gap:12px">${body}</div>${detail}</section>`;
+}
+function goalCard(k) {
+  const g = goal(k), p = Math.min(1, g.ratio), R = 44, C = 2 * Math.PI * R, rd = S.ef.redirect;
+  return `<section class="card o5" data-c="emergency"><h2>${t('goalT')}</h2>${seg('efm', [3, 6, 12].map(n => [n, t('mon', { n })]), S.ef.months, t('target'))}
+    <div class="goal"><svg viewBox="0 0 104 104" role="img" aria-label="${Math.floor(p * 100)}%"><circle cx="52" cy="52" r="${R}" fill="none" stroke="color-mix(in srgb,var(--c) 17%,var(--card))" stroke-width="11"/><circle cx="52" cy="52" r="${R}" fill="none" stroke="${g.done ? 'var(--savings)' : 'var(--c)'}" stroke-width="11" stroke-linecap="${p ? 'round' : 'butt'}" stroke-dasharray="${(C * p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 52 52)" style="transition:stroke-dasharray .6s"/><text x="52" y="59" text-anchor="middle" font-size="20" font-weight="700" style="font-family:var(--head)" fill="var(--ink)">${Math.floor(p * 100)}%</text></svg>
+      <div style="display:grid;gap:4px"><p class="n hd" style="font-size:22px;font-weight:700">${f(g.have)}</p><p class="sm">${t('goalOf', { x: '', y: f(g.target) })}</p><p class="sm mute">${t('goalWhy', { n: S.ef.months, x: f(g.need) })}</p></div></div>
+    ${g.done ? note('ok', t('goalDone', { n: S.ef.months })) : g.rate ? `<p class="sm">${t('goalEta', { r: f(g.rate), n: g.months, d: monthName(addMonth(k.m, g.months)) })}</p>` : rd ? '' : note('', t('goalNoRate'))}
+    ${g.done && !rd && k.split.emergency > 0 ? `<button class="btn pri full" data-act="redirect">${ic('move')}${t('goalMove', { p: num.format(k.split.emergency) })}</button>` : ''}
+    ${rd ? `<p class="sm">${t('goalMoved', { m: monthName(rd.from), p: num.format(rd.pct) })}</p><button class="btn line full" data-act="unredirect">${t('goalBack')}</button>` : ''}</section>`;
+}
+function yearCard(k) {
+  const a = divide(k.salary, k.split), s = a.savings * 12, e = a.emergency * 12;
+  return `<section class="card o6"><h2>${t('yearT')}</h2><div class="year"><p class="tot n">${f(s + e)}</p><div class="split2" aria-hidden="true">${s ? `<i data-c="savings" style="flex:${s}"></i>` : ''}${e ? `<i data-c="emergency" style="flex:${e}"></i>` : ''}</div>
+    ${[['savings', s], ['emergency', e]].map(([c, x]) => `<div class="row between" data-c="${c}"><span class="row"><span class="dot"></span>${t(c)}</span><b class="n" style="font-weight:600">${f(x)}</b></div>`).join('')}</div><p class="sm mute">${t('yearN')}</p></section>`;
+}
+function rollCard(k) {
+  const rem = k.m === thisMonth() ? daysIn(k.m) - +today().slice(8) : 0;
+  return `<section class="card o7"><h2>${t('rollT')}</h2><p class="sm mute">${t('rollS')}</p><div>${['travel', 'personal'].map(c => { const x = k.c[c];
+    return `<div class="roll">${ico(c)}<div class="grow" style="flex-basis:110px"><b style="font-weight:600">${t(c)}</b><br><span class="sm mute">${x.left > 0 ? t('rollLeft', { x: f(x.left) }) : t('rollNone')}${x.moved ? `<br>${t('rollDone', { x: f(x.moved) })}` : ''}</span></div><button class="btn slim ${x.left > 0 && !rem ? 'pri' : ''}" data-act="roll" data-v="${c}" ${x.left > 0 ? '' : 'disabled'} aria-label="${t(c)}: ${t('rollBtn')}">${t('rollBtn')}</button></div>`; }).join('')}</div>${rem > 3 ? `<p class="sm mute">${t('rollEarly', { n: rem })}</p>` : ''}</section>`;
+}
+function viewHome() {
+  const k = calc(ui.month), p = pace(k), has = S.entries.length;
+  return `<header class="hero"><div class="heroin"><div class="toprow"><div class="logo"><b>${t('app')}</b>${arabic}</div>${monthBar()}</div>
+    <div class="heroL"><div><h1 class="mute" style="font-size:16px;font-weight:500">${t('leftNow')}</h1><p class="left n ${k.left < 0 ? 'neg' : ''}">${f(k.left)}</p></div>
+      <dl class="trio" style="margin:0"><div><dt class="mute">${t('setAside')}</dt><dd class="n">${f(k.saved)}</dd></div><div><dt class="mute">${t('spent')}</dt><dd class="n">${f(k.spent)}</dd></div></dl>
+      <div class="money2"><label class="fld">${t('salary')}${rupee('h-salary', k.salary, 'data-ch="salary"')}</label><label class="fld">${t('extra')}${rupee('h-extra', k.extra, 'data-ch="extra"')}</label></div></div>
+    <div class="paper wallcard">${wall(k, p)}<p class="sm mute">${t('wallHelp')}</p></div></div></header>
+  <div class="page">${!has ? `<section class="card"><p>${t('welcome')}</p><div><button class="btn" data-act="sample">${t('loadSample')}</button></div></section>` : S.entries.some(e => e.sample) ? `<div class="note wrap" style="align-items:center">${ic('info')}<p style="flex:1 1 200px">${t('sampleOn')}</p><button class="btn line slim" data-act="unsample">${t('clearSample')}</button></div>` : ''}
+    <div class="dash"><div class="stack"><section class="card o2"><div><h2>${t('pyfT')}</h2><p class="sm mute">${t('pyfS')}</p></div><div class="pyf">${['savings', 'emergency'].map(c => { const x = k.c[c], none = !x.alloc, done = !none && x.left <= 0;
+      return `<button type="button" data-act="pyf" data-v="${c}" aria-pressed="${done}" ${none ? 'disabled' : ''}>${ico(c)}<span class="grow"><b style="font-weight:600">${t(c)}</b><br><span class="sm mute">${none ? t('pyfNone') : done ? t('pyfDone', { x: f(x.used) }) : t('pyfTodo', { x: f(x.left) })}</span></span><span class="switch"></span></button>`; }).join('')}</div></section>
+      <section class="o4" style="display:grid;gap:12px"><h2 class="sr">${t('catsT')}</h2><div class="cats">${CATS.map(c => catCard(c, k)).join('')}</div></section>${chartCard(k)}</div>
+    <div class="stack">${paceCard(k, p)}${goalCard(k)}${yearCard(k)}${rollCard(k)}</div></div></div>`;
+}
+
+/* ---------- B. ചെലവ് ചേർക്കുക ---------- */
+const PRESETS = [['pPetrol', 'travel', '', 'travel'], ['pGroc', 'household', 'groceries', 'household'], ['pRent', 'household', 'rent', 'household'], ['pEmi', 'household', 'emi', 'household'], ['pPower', 'household', 'bills', 'household'], ['pFood', 'personal', '', 'personal']];
+function formHtml(ns) {
+  const x = ui[ns], id = s => `${ns}-${s}`, tr = x.type === 'transfer', dep = x.type === 'saving' || x.type === 'emergency', amt = parseAmt(x.amount), subs = S.subs.filter(s => !s.gone || s.id === x.sub);
+  let hint = '';
+  if (!tr && x.date) { const k = calc(x.date.slice(0, 7)), c = k.c[x.cat], old = x.id && S.entries.find(e => e.id === x.id), back = old && old.cat === x.cat && old.type === x.type && old.date.slice(0, 7) === k.m ? old.amount : 0, rest = r2(c.left + back - amt);
+    hint = x.type === 'expense' && c.fund ? t('fromFund', { c: TXT[x.cat][L()] }) : dep ? '' : t(rest < 0 ? 'afterOver' : amt ? 'after' : 'nowLeft', { c: TXT[x.cat][L()], x: f(Math.abs(rest)) }); }
+  return `<form class="form" data-submit="entry" data-ns="${ns}" novalidate>
+    ${x.id ? '' : `<div style="display:grid;gap:8px"><span class="sm mute">${t('presets')}</span><div class="chips ${ns === 'page' ? 'fold' : ''}">${PRESETS.filter(p => !p[2] || (subOf(p[2]) && !subOf(p[2]).gone)).map((p, i) => `<button type="button" class="chip" data-c="${p[3]}" data-act="preset" data-ns="${ns}" data-v="${p[0]}" aria-pressed="${x.preset === p[0]}"><span class="dot"></span>${t(p[0])}</button>`).join('')}</div></div>`}
+    <div class="amt"><label class="fld" for="${id('amount')}">${t('amount')}</label>${rupee(id('amount'), amt, `data-in="f:amount" data-ns="${ns}" aria-invalid="${!!x.err}" ${x.err ? `aria-describedby="${id('err')}"` : ''}`)}${x.err ? `<p class="err" id="${id('err')}" role="alert">${x.err}</p>` : ''}${hint ? `<p class="sm mute" aria-live="polite">${hint}</p>` : ''}</div>
+    ${tr ? '' : `<div style="display:grid;gap:8px"><span class="sm mute">${t('type')}</span>${seg('ftype:' + ns, [['expense', t('expense')], ['saving', t('saving')], ['emergency', t('emergencyDep')]], x.type, t('type'))}</div>`}
+    ${dep ? '' : `<div style="display:grid;gap:8px"><span class="sm mute">${t('category')}</span><div class="cgrid" role="group" aria-label="${t('category')}">${(tr ? ['travel', 'personal'] : ['household', 'travel', 'personal', 'emergency', 'savings']).map(c => `<button type="button" data-c="${c}" data-act="fcat" data-ns="${ns}" data-v="${c}" aria-pressed="${x.cat === c}">${ic(c)}<span>${t(c)}</span></button>`).join('')}</div></div>`}
+    ${x.type === 'expense' && x.cat === 'household' && subs.length ? `<label class="fld">${t('subcat')}<select class="inp" id="${id('sub')}" data-in="f:sub" data-ns="${ns}">${subs.map(s => `<option value="${esc(s.id)}" ${s.id === x.sub ? 'selected' : ''}>${esc(subName(s))}</option>`).join('')}</select></label>` : ''}
+    <label class="fld">${t('date')}<input class="inp" type="date" id="${id('date')}" value="${esc(x.date)}" data-in="f:date" data-ns="${ns}"></label>
+    <label class="fld">${t('noteL')}<input class="inp" type="text" maxlength="200" id="${id('note')}" value="${esc(x.note)}" placeholder="${t('notePh')}" data-in="f:note" data-ns="${ns}"></label>
+    <button class="btn pri full" type="submit" style="min-height:54px;font-size:16px">${t('save')}</button></form>`;
+}
+const viewAdd = () => `${topBar(t('addT'))}<div class="page" style="max-width:640px"><button class="btn pri full" style="min-height:58px;font-size:17px" data-act="voice">${ic('mic')}${t('vTitle')}</button><section class="card">${formHtml('page')}</section></div>`;
+const sheetHtml = () => `<div class="dlg"><div class="row between"><h2 id="sheet-t">${ui.sheet.id ? t('editT') : t('addT')}</h2><button type="button" class="icb" data-act="closeSheet" aria-label="${t('close')}">${ic('x')}</button></div>${formHtml('sheet')}</div>`;
+
+/* ---------- C. ചരിത്രം ---------- */
+function histList(k) {
+  const q = ui.q.trim().toLowerCase(), names = e => [e.note, ...TXT[e.cat], ...TXT[typeKey[e.type]], ...(e.sub && subOf(e.sub) ? [subOf(e.sub).name].flat() : []), e.amount, num.format(e.amount)].join(' ').toLowerCase();
+  return k.list.filter(e => (!ui.ft || e.type === ui.ft) && (!ui.fc || e.cat === ui.fc || (ui.fc === 'savings' && e.type === 'transfer')) && (!ui.fs || e.sub === ui.fs) && (!q || names(e).includes(q)))
+    .map((e, i) => [e, i]).sort((a, b) => a[0].date < b[0].date ? 1 : a[0].date > b[0].date ? -1 : b[1] - a[1]).map(x => x[0]);
+}
+function viewHistory() {
+  const k = calc(ui.month), list = histList(k), on = ui.q || ui.ft || ui.fc || ui.fs, days = [...new Set(list.map(e => e.date))];
+  const chips = (key, label, opts) => `<div class="chips" role="group" aria-label="${label}" data-k="${key}"><button class="chip" data-act="filter" data-f="${key}" data-v="" aria-pressed="${!ui[key]}">${t('all')}</button>${opts.map(([v, x, c]) => `<button class="chip" ${c ? `data-c="${c}"` : ''} data-act="filter" data-f="${key}" data-v="${esc(v)}" aria-pressed="${ui[key] === v}">${c ? '<span class="dot"></span>' : ''}${x}</button>`).join('')}</div>`;
+  const row = e => { const s = e.type === 'expense' && e.cat === 'household' && subOf(e.sub), c = e.type === 'transfer' ? 'savings' : e.cat, title = e.type === 'expense' ? (s ? esc(subName(s)) : t(e.cat)) : t(typeKey[e.type]);
+    const under = [s ? t(e.cat) : '', e.type === 'transfer' ? t(e.cat) : '', esc(e.note)].filter(Boolean).join(', ');
+    return `<li class="ent" data-k="${esc(e.id)}">${ico(c)}<div><b style="font-weight:600">${title}</b>${under ? `<br><span class="sm mute">${under}</span>` : ''}${e.sample ? ` <span class="tag">${t('sampleTag')}</span>` : ''}</div>
+      <div><p class="a n">${e.type === 'expense' ? '−' : ''}${f(e.amount)}</p><div class="ops"><button class="icb" data-act="edit" data-v="${esc(e.id)}" aria-label="${t('edit')}: ${title}, ${f(e.amount)}" title="${t('edit')}">${ic('pen')}</button><button class="icb" data-act="del" data-v="${esc(e.id)}" aria-label="${t('del')}: ${title}, ${f(e.amount)}" title="${t('del')}">${ic('bin')}</button></div></div></li>`; };
+  return `${topBar(t('histT'), monthBar())}<div class="page" style="max-width:860px">
+    <div class="sumbar">${[['tIncome', k.income], ['tSpent', k.spent], ['tSaved', k.saved], ['tLeft', k.left, 'key']].map(([a, b, c]) => `<div class="${c || ''}"><span class="sm">${t(a)}</span><b class="n">${f(b)}</b></div>`).join('')}</div>
+    <section class="card"><div class="search">${ic('find')}<input class="inp" id="q" type="search" value="${esc(ui.q)}" placeholder="${t('searchPh')}" aria-label="${t('searchPh')}" data-in="q"></div>
+      ${chips('fc', t('fCat'), CATS.map(c => [c, t(c), c]))}${chips('ft', t('fType'), TYPES.map(x => [x, t(typeKey[x])]))}${chips('fs', t('fSub'), S.subs.filter(s => !s.gone || k.list.some(e => e.sub === s.id)).map(s => [s.id, esc(subName(s))]))}
+      ${on ? `<div class="row between sm wrap"><span aria-live="polite">${t('found', { n: list.length, x: f(sum(list.map(e => e.amount))) })}</span><button class="btn slim" data-act="clearF">${ic('x')}${t('clearF')}</button></div>` : ''}</section>
+    ${list.length ? `<div>${days.map(d => `<div data-k="${d}"><div class="day"><span>${dayName(d)}</span></div><ul class="card list">${list.filter(e => e.date === d).map(row).join('')}</ul></div>`).join('')}</div>`
+      : `<section class="card empty"><h2>${on ? t('emptyF') : t('emptyM')}</h2>${on ? '' : `<p class="mute">${t('emptyMs')}</p>`}</section>`}
+    ${k.list.length ? `<div><button class="btn line" data-act="csv">${t('expCsv', { m: monthName(ui.month) })}</button></div>` : ''}</div>`;
+}
+
+/* ---------- D. താരതമ്യവും കാൽക്കുലേറ്ററും ---------- */
+function verdict() {
+  const { q1, q2, q3 } = ui.quiz;
+  if (!q1 || !q2 || !q3) return null;
+  if (q2 === 'n') return ['video', t('why1') + (q3 === 's' ? ' ' + t('noteExtraStrict') : '')];
+  if (q1 === 'y' && q3 === 'f') return ['classic', t('why2')];
+  return ['hybrid', t(q1 === 'n' ? 'why3' : 'why4')];
+}
+function viewCompare() {
+  const s = ui.sb.salary, mine = splitOf(thisMonth()), hasMine = !ruleOf(mine), r = ui.sb.rule === 'mine' && !hasMine ? 'video' : ui.sb.rule, split = r === 'mine' ? mine : RULES[r].split, a = divide(s, split), cur = ruleOf(mine);
+  const M = Object.fromEntries(Object.entries(RULES).map(([x, y]) => [x, macro(divide(s, y.split))])), up = M.video.safety - M.classic.safety, v = verdict();
+  const sign = x => (x > 0 ? '+' : x < 0 ? '−' : '') + f(Math.abs(x));
+  const ruleCard = x => { const mp = macro(RULES[x].split), m = M[x];
+    return `<section class="card" data-k="${x}"><div><div class="row between wrap"><h3>${t(ruleName[x])}</h3>${cur === x ? `<span class="tag ok">${ic('check')}${t('applied')}</span>` : ''}</div><p class="hd" style="font-size:22px;font-weight:700;line-height:1.35">${RULES[x].code}</p><p class="sm mute">${t({ video: 'nVideo', classic: 'nClassic', hybrid: 'nHybrid' }[x])}</p></div>
+      <div class="macro" role="img" aria-label="${MACRO.map(([q]) => `${t(q)} ${mp[q]}%`).join(', ')}">${MACRO.map(([q, c]) => `<i data-c="${c}" style="flex:${mp[q]}">${mp[q]}%</i>`).join('')}</div>
+      <table class="mtable"><thead><tr><th><span class="sr">${t('category')}</span></th><th>${t('perM')}</th><th>${t('perY')}</th></tr></thead><tbody>${MACRO.map(([q, c]) => `<tr><td><span data-c="${c}"><i class="dot"></i>${t(q)}</span></td><td class="n">${f(m[q])}</td><td class="n">${f(m[q] * 12)}</td></tr>`).join('')}</tbody></table>
+      ${x === 'classic' ? `<div><span class="tag">${t('baseTag')}</span></div>` : `<div class="note ok"><div class="vs grow"><p>${t('vsClassic')}</p>${['safety', 'wants'].map(y => `<p><span>${t(y)}</span><b>${sign((m[y] - M.classic[y]) * 12)}</b></p>`).join('')}</div></div>`}
+      <div class="tags">${RULES[x].pro.map(y => `<span class="tag ok">${ic('plus')}${t(y)}</span>`).join('')}${RULES[x].con.map(y => `<span class="tag"><b aria-hidden="true">−</b>${t(y)}</span>`).join('')}</div></section>`; };
+  const q = (n, text, opts) => `<div class="q"><h3>${text}</h3>${seg('quiz:' + n, opts, ui.quiz[n], text)}</div>`;
+  return `${topBar(t('cmpT'))}<div class="page"><div class="cols"><section class="card"><div><h2>${t('sbT')}</h2><p class="sm mute">${t('sbS')}</p></div>
+      <div class="amt"><label class="fld" for="sb-salary">${t('anySalary')}</label>${rupee('sb-salary', s, 'data-in="sb"')}<input type="range" id="sb-range" min="20000" max="500000" step="1000" value="${Math.min(500000, Math.max(20000, s))}" data-in="sbr" aria-label="${t('anySalary')}"><div class="row between sm mute" style="margin-top:-12px"><span>₹20,000</span><span>₹5,00,000+</span></div></div>
+      <div class="chips fold" role="group" aria-label="${t('rule')}">${[...Object.keys(RULES), ...(hasMine ? ['mine'] : [])].map(x => `<button class="chip" data-act="sbrule" data-v="${x}" aria-pressed="${x === r}">${x === 'mine' ? t('mine') : RULES[x].code}</button>`).join('')}</div>
+      <ul class="sbx">${CATS.map(c => `<li data-c="${c}">${ico(c)}<span>${t(c)}<br><span class="sm mute">${pctTxt(split[c])}</span></span><span class="r"><b class="n">${f(a[c])}</b><br><span class="sm mute n">${t('aYear', { x: f(a[c] * 12) })}</span></span></li>`).join('')}</ul>
+      <button class="btn pri full" data-act="useSalary" ${s > 0 && s !== salaryOf(ui.month) ? '' : 'disabled'}>${t('useSalary')}</button></section>
+    <div class="stack"><section class="card win"><h2 style="font-weight:500;font-size:16px">${t('winT')}</h2><p class="figure">${t('winY', { x: f(up * 12) })}</p><p class="sm">${t('winS', { x: f(up), a: f(M.classic.wants - M.video.wants), b: f(M.classic.wants - M.hybrid.wants) })}</p></section>
+      <section class="card"><div><h2>${t('quizT')}</h2><p class="sm mute">${t('quizS')}</p></div>${q('q1', t('q1'), [['y', t('yes')], ['n', t('no')]])}${q('q2', t('q2', { x: f(s / 2) }), [['y', t('fits')], ['n', t('nofit')]])}${q('q3', t('q3'), [['s', t('strict')], ['f', t('flex')]])}
+        ${v ? `<div class="card win" style="padding:18px" aria-live="polite"><div><span class="sm">${t('best')}</span><p class="hd" style="font-size:24px;font-weight:700;line-height:1.3">${RULES[v[0]].code}</p><p class="sm">${t(ruleName[v[0]])}</p></div><p class="sm">${v[1]}</p>${cur === v[0] ? `<span class="tag ok" style="justify-self:start">${ic('check')}${t('applied')}</span>` : `<button class="btn pri full" data-act="apply" data-v="${v[0]}">${t('apply')}</button>`}</div>` : ''}</section></div></div>
+    <div style="margin-top:8px"><h2>${t('rulesT')}</h2><p class="sm mute">${t('rulesS', { x: f(s) })}</p></div><div class="rules">${Object.keys(RULES).map(ruleCard).join('')}</div></div>`;
+}
+
+/* ---------- E. സെറ്റിങ്സ് ---------- */
+function viewSetup() {
+  const k = calc(ui.month), d = ui.splitDraft, p = d || k.split, tot = r2(sum(CATS.map(c => +p[c] || 0))), ok = Math.abs(tot - 100) < .005, cur = ruleOf(p), alloc = divide(k.income, k.split), planned = sum(liveSubs().map(s => s.fixed)), hasS = S.entries.some(e => e.sample) || S.sample;
+  return `${topBar(t('setT'))}<div class="page"><div class="cols"><div class="stack">
+    <section class="card"><h2>${t('splitT')}</h2><div class="chips fold">${Object.keys(RULES).map(x => `<button class="chip" data-act="splitPreset" data-v="${x}" aria-pressed="${cur === x}">${x === 'hybrid' ? t('mixed') : RULES[x].code}</button>`).join('')}</div>
+      ${CATS.map(c => `<div class="srow ${d ? '' : 'ro'}" data-c="${c}">${ico(c)}<label for="sp-${c}">${t(c)}<br><span class="sm mute n">${f(d ? k.income * (+p[c] || 0) / 100 : alloc[c])}</span></label>${d ? `<span class="step"><button type="button" data-act="step" data-c="${c}" data-v="-1" aria-label="${t(c)}: ${t('amtMinus')}">−</button><input id="sp-${c}" inputmode="decimal" value="${num.format(+p[c] || 0)}" data-in="sp" data-cat="${c}"><button type="button" data-act="step" data-c="${c}" data-v="1" aria-label="${t(c)}: ${t('amtPlus')}">+</button></span>` : `<b style="text-align:right;font-size:18px">${pctTxt(p[c])}</b>`}</div>`).join('')}
+      ${d ? `<div class="row between" style="border-top:1px solid var(--line);padding-top:12px"><b style="font-weight:600">${t('total')} ${pctTxt(tot)}</b><span class="tag ${ok ? 'ok' : 'bad'}" role="status">${ok ? ic('check') + t('tot100') : t(tot > 100 ? 'totMore' : 'totLess', { x: num.format(r2(Math.abs(100 - tot))) })}</span></div>
+        <p class="sm mute">${t('splitS', { m: monthName(ui.month) })}</p><div class="two"><button class="btn" data-act="splitCancel">${t('cancel')}</button><button class="btn pri" data-act="splitSave" ${ok ? '' : 'disabled'}>${t('saveSplit')}</button></div>` : `<button class="btn full" data-act="splitEdit">${ic('pen')}${t('splitEdit')}</button>`}</section>
+    <section class="card" id="set-subs" data-c="household"><div><h2>${t('subsT')}</h2><p class="sm mute">${t('subsS')}</p></div>${houseWarnings(k).map(w => note('warn', w)).join('')}
+      <div>${liveSubs().map(s => `<div class="subed" data-k="${esc(s.id)}"><input class="inp" id="sn-${esc(s.id)}" value="${esc(subName(s))}" maxlength="60" aria-label="${t('name')}" data-ch="subName" data-id="${esc(s.id)}">${rupee('sf-' + esc(s.id), s.fixed, `data-ch="subFixed" data-id="${esc(s.id)}" aria-label="${esc(subName(s))}: ${t('fixedAmt')}"`)}<button class="icb" data-act="subDel" data-v="${esc(s.id)}" aria-label="${t('del')}: ${esc(subName(s))}">${ic('bin')}</button>
+        <label class="ck mute"><input type="checkbox" id="sc-${esc(s.id)}" ${s.commit ? 'checked' : ''} data-ch="subCommit" data-id="${esc(s.id)}">${t('isCommit')}</label></div>`).join('')}</div>
+      <p class="sm mute">${t('subsSum', { x: f(planned), y: f(k.c.household.alloc) })}</p><button class="btn full" data-act="subAdd">${ic('plus')}${t('addSub')}</button></section></div>
+    <div class="stack"><section class="card"><h2>${t('lookT')}</h2>${seg('lang', [['ml', 'മലയാളം'], ['en', 'English']], S.lang, t('lang'))}${seg('theme', [['light', t('light')], ['dark', t('dark')]], modeNow(), t('theme'))}</section>
+    <section class="card"><h2>${t('efT')}</h2><div class="fld">${t('target')}${seg('efm', [3, 6, 12].map(n => [n, t('mon', { n })]), S.ef.months, t('target'))}</div><p class="sm mute">${t('goalWhy', { n: S.ef.months, x: f(goal(k).need) })}</p><label class="fld">${t('opening')}${rupee('ef-open', S.ef.opening, 'data-ch="opening"')}</label></section>
+    <section class="card"><div><h2>${t('dataT')}</h2></div><div class="btns"><button class="btn" data-act="json">${t('expJson')}</button><button class="btn" data-act="import">${t('impJson')}</button><button class="btn" data-act="csv">${t('expCsv', { m: monthName(ui.month) })}</button><button class="btn dng" data-act="reset">${t('reset')}</button></div></section>
+    <section class="card"><div><h2>${t('sampleT')}</h2><p class="sm mute">${t('sampleS')}</p></div>${hasS ? `<button class="btn full" data-act="unsample">${t('clearSample')}</button>` : `<button class="btn full" data-act="sample">${t('loadSample')}</button>`}</section>
+    <section class="card"><h2>${t('instT')}</h2><ol class="how">${['inst1', 'inst2', 'inst3', 'inst4'].map(x => `<li>${t(x)}</li>`).join('')}</ol><button class="btn full" data-act="html">${t('dlHtml')}</button><p class="sm mute">${t('instN')}</p></section></div></div></div>`;
+}
+
+/* =====================================================================
+   7B. വോയിസ്: പറഞ്ഞ വാചകം → എൻട്രികൾ
+   understand(text) പൂർണ്ണമായും ഫോണിനുള്ളിൽ പ്രവർത്തിക്കുന്നു (ഇന്റർനെറ്റ് വേണ്ട):
+     "ഇന്നലെ പെട്രോളിന് അഞ്ഞൂറ് രൂപ, പച്ചക്കറിക്ക് 300" → 2 എൻട്രികൾ
+   ശബ്ദം അക്ഷരമാക്കുന്നത് ബ്രൗസറിന്റെ സ്പീച്ച് സേവനമാണ് (listen എന്ന ഭാഗം).
+   ===================================================================== */
+const CHILLU = { 'ന്\u200d': 'ൻ', 'ര്\u200d': 'ർ', 'ല്\u200d': 'ൽ', 'ള്\u200d': 'ൾ', 'ണ്\u200d': 'ൺ' };
+const tidy = s => String(s).normalize('NFC').replace(/[നരലളണ]്\u200d/g, x => CHILLU[x]).replace(/[\u200b-\u200d]/g, '').replace(/[൦-൯]/g, d => d.charCodeAt(0) - 0xd66)
+  .replace(/ൻപ/g, 'മ്പ').replace(/ല്പ/g, 'ൽപ').replace(/ണ്പ/g, 'ൺപ').replace(/ററ/g, 'റ്റ').replace(/(\d),(?=\d{2,3}(?!\d))/g, '$1').toLowerCase();
+
+/* ---------- അക്കങ്ങൾ: 500, അഞ്ഞൂറ്, ആയിരത്തി ഇരുന്നൂറ്റിയമ്പത്, ഒന്നര ലക്ഷം, five hundred ---------- */
+const NUM = [];   // [വാക്കിന്റെ തണ്ട്, തരം, മൂല്യം, നീളം]
+{
+  const add = (kind, o) => { for (const [v, w] of Object.entries(o)) for (const x of w.split(' ')) NUM.push([tidy(x), kind, +v]); };
+  add('n', { 1: 'ഒന്ന', 2: 'രണ്ട', 3: 'മൂന്ന', 4: 'നാല', 5: 'അഞ്ച', 6: 'ആറ', 7: 'ഏഴ', 8: 'എട്ട', 9: 'ഒമ്പത', 10: 'പത്ത', 11: 'പതിനൊന്ന', 12: 'പന്ത്രണ്ട', 13: 'പതിമൂന്ന', 14: 'പതിനാല', 15: 'പതിനഞ്ച', 16: 'പതിനാറ', 17: 'പതിനേഴ', 18: 'പതിനെട്ട', 19: 'പത്തൊമ്പത',
+    20: 'ഇരുപത', 30: 'മുപ്പത', 40: 'നാൽപത നാല്പത', 50: 'അമ്പത', 60: 'അറുപത', 70: 'എഴുപത', 80: 'എൺപത എമ്പത', 90: 'തൊണ്ണൂറ',
+    100: 'നൂറ', 200: 'ഇരുന്നൂറ ഇരുനൂറ', 300: 'മുന്നൂറ മൂന്നൂറ', 400: 'നാനൂറ നാന്നൂറ', 500: 'അഞ്ഞൂറ അഞ്ചൂറ', 600: 'അറുനൂറ അറുന്നൂറ ആറുനൂറ', 700: 'എഴുനൂറ എഴുന്നൂറ ഏഴുനൂറ', 800: 'എണ്ണൂറ എണ്ണുറ എട്ടുനൂറ' });
+  add('m', { 900: 'തൊള്ളായിര' });
+  add('t', { 2: 'രണ്ടായിര', 3: 'മൂവായിര മൂന്നായിര', 4: 'നാലായിര', 5: 'അയ്യായിര അഞ്ചായിര', 6: 'ആറായിര', 7: 'ഏഴായിര', 8: 'എണ്ണായിര എട്ടായിര', 9: 'ഒമ്പതിനായിര ഒമ്പതായിര', 10: 'പതിനായിര പത്തായിര', 11: 'പതിനോരായിര പതിനൊന്നായിര', 12: 'പന്തീരായിര പന്ത്രണ്ടായിര', 13: 'പതിമൂവായിര പതിമൂന്നായിര', 14: 'പതിനാലായിര', 15: 'പതിനയ്യായിര പതിനഞ്ചായിര', 16: 'പതിനാറായിര', 17: 'പതിനേഴായിര', 18: 'പതിനെട്ടായിര പതിനെണ്ണായിര', 19: 'പത്തൊമ്പതിനായിര',
+    20: 'ഇരുപതിനായിര ഇരുപതായിര', 30: 'മുപ്പതിനായിര മുപ്പതായിര', 40: 'നാൽപതിനായിര', 50: 'അമ്പതിനായിര അമ്പതായിര', 60: 'അറുപതിനായിര', 70: 'എഴുപതിനായിര', 80: 'എൺപതിനായിര', 90: 'തൊണ്ണൂറായിര' });
+  add('x', { 1000: 'ആയിര', 100000: 'ലക്ഷ' });
+  add('w', { 1: 'ഒരു വൺ', 2: 'ടു ടൂ', 3: 'ത്രീ', 4: 'ഫോർ', 5: 'ഫൈവ്', 6: 'സിക്സ്', 7: 'സെവൻ', 8: 'എയ്റ്റ് എട്ട്', 9: 'നയൻ', 10: 'ടെൻ' });
+  add('X', { 100: 'ഹൺഡ്രഡ് ഹണ്ട്രഡ് ഹൻഡ്രഡ് ഹണ്ഡ്രഡ്', 1000: 'തൗസൻഡ് തൗസൻ്റ് തൗസന്റ് തൗസണ്ട്' });
+  NUM.sort((a, b) => b[0].length - a[0].length);
+}
+const ENUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const EMUL = { hundred: 100, thousand: 1000, k: 1000, lakh: 1e5, lakhs: 1e5 };
+const SIGN = { 'ാ': 'ആ', 'ി': 'ഇ', 'െ': 'എ', 'േ': 'ഏ', 'ൊ': 'ഒ', 'ു': 'ഉ' }, MLCH = /^[\u0d00-\u0d7f]/;
+/** s-ന്റെ തുടക്കത്തിലുള്ള ഒരു അക്ക ഭാഗം */
+function atom(s) {
+  let m = /^\d+(\.\d+)?/.exec(s); if (m) return { kind: 'd', v: +m[0], rest: s.slice(m[0].length) };
+  m = /^[a-z]+/.exec(s);
+  if (m) return ENUM[m[0]] ? { kind: 'e', v: ENUM[m[0]], rest: s.slice(m[0].length) } : EMUL[m[0]] ? { kind: 'E', v: EMUL[m[0]], rest: s.slice(m[0].length) } : null;
+  const a = NUM.find(x => s.startsWith(x[0]));
+  return a && { kind: a[1], v: a[2], rest: s.slice(a[0].length) };
+}
+/** കൂട്ടിച്ചേർത്ത വാക്കുകൾ പിരിക്കുന്നു: നൂറ്റി|യമ്പത് → അമ്പത്, ഇരുപത്ത|ഞ്ച് → അഞ്ച് */
+function joined(r) {
+  const back = x => SIGN[x[0]] ? SIGN[x[0]] + x.slice(1) : 'അ' + x, out = [];
+  if (r[0] === 'ി') { const q = r.slice(1), z = q.trimStart(); out.push(z); if (z[0] === 'യ') out.push(back(z.slice(1))); }
+  else if (/^\s/.test(r)) out.push(r.trimStart());
+  out.push(back(r));
+  for (const c of out) { const a = atom(c); if (a) return a; }
+  return null;
+}
+/** s-ന്റെ തുടക്കത്തിൽ ഒരു സംഖ്യയുണ്ടെങ്കിൽ {v, len, ord} */
+function readNumber(s) {
+  let a = atom(s), total = 0, cur = 0, rest = s, last = 0, weak = false, half = false;
+  if (!a) return null;
+  for (let i = 0; a && i < 12; i++) {
+    weak = false;
+    if (a.kind === 'e') { cur = cur >= 1 && cur <= 9 && a.v >= 10 ? cur * 100 + a.v : cur + a.v; last = a.v; }
+    else if (a.kind === 'n' || a.kind === 'd' || a.kind === 'w' || a.kind === 'm') { cur += a.v; last = a.v; weak = a.kind === 'w'; }
+    else if (a.kind === 't') { total += (cur + a.v) * 1000; cur = 0; last = 1000; }
+    else if (a.v === 100) { cur = (cur || 1) * 100; last = 100; }
+    else { total += (cur || 1) * a.v; cur = 0; last = a.v; }
+    rest = a.rest;
+    const k = a.kind; a = null;
+    if (k === 'n' && /^(ാം|ാമത്)/.test(rest)) return { v: total + cur, len: s.length - rest.length, ord: true };
+    if (k === 'd' || k === 'e' || k === 'E') {
+      if (k === 'd' && /^\s?-?\s?(ാം|ആം|ാമത്|th\b|st\b|nd\b|rd\b)/.test(rest)) return { v: cur, len: s.length - rest.length, ord: true };
+      const gap = /^(\s+and\s+|[\s-]*)/.exec(rest)[0], nx = atom(rest.slice(gap.length));
+      if (nx && ((k === 'd' ? /[xXE]/ : /[eExX]/).test(nx.kind)) && (/[xXE]/.test(nx.kind) || nx.v < last || (cur >= 1 && cur <= 9 && last < 10))) a = nx;
+      continue;
+    }
+    if (k === 'w' || k === 'X') { const nx = atom(rest.trimStart()); if (nx && (/[xX]/.test(nx.kind) || (k === 'X' && nx.v < last))) a = nx; continue; }
+    const ob = k === 'n' ? /^്[തറ]/ : /^ത്ത/;                         // ഇരുപത്ത-, നൂറ്റ-, ആയിരത്ത-
+    if (ob.test(rest)) { const nx = joined(rest.replace(ob, '')); if (nx && nx.v < last * (nx.kind === 't' ? 1e5 : 1)) { a = nx; continue; } }
+    if (k === 'n' && /^ര(?=\s|ല)/.test(rest)) { cur += .5; rest = rest.slice(1); half = true; }
+    else rest = rest.replace(k === 'n' ? /^(ും(?![\u0d00-\u0d7f])|[്ു])/ : /^(വും(?![\u0d00-\u0d7f])|ം)/, '');
+    const nx = atom(rest.trimStart());
+    if (nx && (nx.kind === 'x' || (last >= 1000 && nx.v >= 100 && nx.v < 1000 && /[nm]/.test(nx.kind)) || (last >= 100 && last < 1000 && nx.kind === 'n' && nx.v >= 10 && nx.v < 100))) a = nx;
+  }
+  if (weak || (half && !total)) return null;
+  // ശേഷം വരുന്നത് വാക്കിന്റെ ബാക്കിയാണെങ്കിൽ അത് സംഖ്യയല്ല (ഉദാ: ആറന്മുള)
+  if (MLCH.test(rest) && !/^(രൂപ|ിന|ിനു|ിൻ|യ്|ത്തി|ോളം|്റിന|്റി|ന്റെ)/.test(rest)) return null;
+  if (/^[a-z]/.test(rest) && !/^(rs|rupee|inr)/.test(rest)) return null;
+  return { v: r2(total + cur), len: s.length - rest.length };
+}
+
+/* ---------- വാക്കുകൾ → വിഭാഗം. [മലയാളം പേര്, English, വിഭാഗം, ഉപവിഭാഗം, പ്രാധാന്യം, തിരിച്ചറിയുന്ന വാക്കുകൾ] ---------- */
+const WORDS = [
+  ['EMI', 'EMI', 'household', 'emi', 5, 'emi e.m.i ഇഎംഐ ഇ_എം_ഐ ഇ.എം.ഐ ലോൺ ലോണ loan വായ്പ തവണ ഗഡു installment instalment'],
+  ['വാടക', 'Rent', 'household', 'rent', 4, 'വാടക വീട്ടുവാടക വീട്_വാടക റെന്റ vadaka rent'],
+  ['കറന്റ് ബിൽ', 'Electricity bill', 'household', 'bills', 3, 'കറന്റ കറൻ്റ കരണ്ട കരന്റ വൈദ്യുതി electricity current_bill power_bill kseb കെഎസ്ഇബി കെ.എസ്.ഇ.ബി ഇലക്ട്രി'],
+  ['ഗ്യാസ്', 'Gas', 'household', 'bills', 3, 'ഗ്യാസ സിലിണ്ട gas cylinder lpg'],
+  ['വെള്ളം ബിൽ', 'Water bill', 'household', 'bills', 3, 'വാട്ടർ വെള്ളത്തിന്റെ വെള്ളക്കര വെള്ളം_ബിൽ water_bill water'],
+  ['ബിൽ', 'Bill', 'household', 'bills', 1, 'ബിൽ ബില്ല bill'],
+  ['ഇന്റർനെറ്റ്', 'Internet', 'household', 'net', 3, 'ഇന്റർനെറ്റ ഇൻ്റർനെറ്റ നെറ്റ വൈഫൈ ബ്രോഡ്ബാ internet wifi wi-fi broadband'],
+  ['ഫോൺ റീചാർജ്', 'Phone recharge', 'household', 'net', 2, 'റീചാർ റീച്ചാർ ഫോൺ ഫോണ മൊബൈ recharge phone mobile'],
+  ['പച്ചക്കറി', 'Vegetables', 'household', 'groceries', 2, 'പച്ചക്കറി pachakkari vegetable veggies'], ['മീൻ', 'Fish', 'household', 'groceries', 2, 'മീൻ മീന മത്സ്യ മത്തി meen= fish'],
+  ['ഇറച്ചി', 'Meat', 'household', 'groceries', 2, 'ഇറച്ചി ചിക്ക കോഴി ബീഫ മട്ട ആട്ടിറച്ചി irachi kozhi chicken beef mutton meat'], ['പാൽ', 'Milk', 'household', 'groceries', 2, 'പാൽ= പാലിന പാലു= പാല്= milk'], ['മുട്ട', 'Eggs', 'household', 'groceries', 2, 'മുട്ട egg'],
+  ['പഴങ്ങൾ', 'Fruit', 'household', 'groceries', 2, 'പഴം പഴങ്ങ പഴത്തി ഫ്രൂട്ട fruit'], ['അരി', 'Rice', 'household', 'groceries', 2, 'അരി= അരിക്ക അരിയ ari= rice'],
+  ['വെളിച്ചെണ്ണ', 'Oil', 'household', 'groceries', 2, 'വെളിച്ചെണ്ണ എണ്ണ= എണ്ണയ coconut_oil cooking_oil'],
+  ['പലചരക്ക്', 'Groceries', 'household', 'groceries', 2, 'പലചരക്ക പലവ്യഞ്ജന പഞ്ചസാര ചായപ്പൊടി ആട്ട= മൈദ പരിപ്പ ഗ്രോസറി സൂപ്പർമാ സാധനം സാധനങ്ങ വീട്ടുസാധന palacharakk sadhanam grocer supermarket provisions sugar'],
+  ['മരുന്ന്', 'Medicine', 'household', 'other', 2, 'marunn ആശുപത്രി മരുന്ന ഹോസ്പിറ്റ ഡോക്ട ക്ലിനിക medicine hospital doctor clinic pharmacy'],
+  ['സ്കൂൾ / ഫീസ്', 'School / fees', 'household', 'other', 2, 'സ്കൂൾ സ്കൂള ഫീസ ട്യൂഷ മദ്രസ മദ്റസ school fee= fees tuition madrasa'],
+  ['വീട്ടുചെലവ്', 'Household', 'household', 'other', 1, 'വീട്ടു വീട്ടില വീടിന വീട്ടിലേ household house= home='],
+  ['പെട്രോൾ', 'Petrol', 'travel', '', 3, 'പെട്രോ പെട്രോള എണ്ണ_അടി എണ്ണയടി ഇന്ധന petrol fuel'], ['ഡീസൽ', 'Diesel', 'travel', '', 3, 'ഡീസ diesel'],
+  ['ഓട്ടോ / ടാക്സി', 'Auto / taxi', 'travel', '', 2, 'ഓട്ടോ ടാക്സി ഊബ യൂബ ഒല= auto= rickshaw taxi cab uber ola='], ['ബസ് / ട്രെയിൻ', 'Bus / train', 'travel', '', 2, 'ബസ് ബസി ബസ്സ ട്രെയി തീവണ്ടി മെട്രോ bus= train metro'],
+  ['വണ്ടി സർവീസ്', 'Vehicle service', 'travel', '', 2, 'സർവീസ സർവ്വീസ പഞ്ച= പഞ്ചർ ടയ service= puncture tyre'], ['പാർക്കിങ് / ടോൾ', 'Parking / toll', 'travel', '', 2, 'പാർക്കി ടോൾ ടോള parking toll'],
+  ['യാത്ര', 'Travel', 'travel', '', 1, 'യാത്ര വണ്ടി വാഹന ബൈക്ക സ്കൂട്ട കാർ= കാറിന കാറി ടിക്കറ്റ travel vehicle bike scooter car= ticket yathra vandi'],
+  ['പുറത്തെ ഭക്ഷണം', 'Eating out', 'personal', '', 2, 'ഭക്ഷണ ഫുഡ ഹോട്ടൽ ഹോട്ടല റെസ്റ്റോറ റസ്റ്റോറ ബിരിയാണി മന്തി ഷവർമ ചായ= ചായക്ക ചായയ കാപ്പി ജ്യൂസ ഐസ്ക്രീ ഊണ bhakshanam chaya= chaaya lunch dinner breakfast food restaurant hotel biriyani biryani tea= coffee juice snack'],
+  ['വസ്ത്രം', 'Clothes', 'personal', '', 2, 'വസ്ത്ര vasthram ഡ്രസ് ഡ്രസ്സ ഷർട്ട പാന്റ ചെരുപ്പ ചെരിപ്പ ഷൂ clothes dress shirt shoe'], ['പുസ്തകം', 'Books', 'personal', '', 2, 'പുസ്തക ബുക്ക book'],
+  ['സമ്മാനം', 'Gift', 'personal', '', 2, 'സമ്മാന ഗിഫ്റ്റ gift'], ['സദഖ', 'Charity', 'personal', '', 2, 'സദഖ സ്വദഖ സദക്ക സംഭാവന ദാനം sadaqah sadaqa charity donation'],
+  ['മുടിവെട്ട്', 'Haircut', 'personal', '', 2, 'മുടി ബാർബ haircut barber salon'], ['ഷോപ്പിങ്', 'Shopping', 'personal', '', 1, 'ഷോപ്പി shopping'], ['വിനോദയാത്ര', 'Trip', 'personal', '', 2, 'ടൂർ ടൂറ ട്രിപ്പ വിനോദ trip tour outing'],
+  ['സ്വന്തം ചെലവ്', 'Personal', 'personal', '', 2, 'സ്വന്തം personal ഹോബി hobby'],
+  ['', '', 'savings', '', 4, 'സേവിങ സേവിംഗ സമ്പാദ്യ നിക്ഷേപ saving invest'], ['', '', 'emergency', '', 5, 'എമർജൻ എമെർജൻ അടിയന്തര emergency'],
+  ['', '', 'salary', '', 5, 'ശമ്പള സാലറി salary'], ['', '', 'income', '', 3, 'ബോണസ അധിക_വരുമാന വരുമാന bonus extra_income income'], ['', '', 'income', '', .5, 'കിട്ടി ലഭിച്ചു received got='],
+].map(w => ({ label: [w[0], w[1]], cat: w[2], sub: w[3], rank: w[4], re: wordRe(w[5].split(' ')) }));
+/** വാക്കിന്റെ തുടക്കം നോക്കുന്നു (പെട്രോ → പെട്രോളിന്); '=' ഉണ്ടെങ്കിൽ മുഴുവൻ വാക്ക് */
+function wordRe(list) { return new RegExp('(?<![\\p{L}\\p{M}])(?:' + list.filter(Boolean).map(w => { const whole = w.endsWith('='); return tidy(w.replace('=', '')).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/_/g, '\\s*') + (whole ? '(?![\\p{L}\\p{M}])' : ''); }).join('|') + ')', 'gu'); }
+/** ഉപയോക്താവ് സ്വയം ചേർത്ത ഉപവിഭാഗങ്ങളുടെ പേരുകളും തിരിച്ചറിയുന്നു */
+function ownWords() {
+  const base = freshState().subs, stop = new Set(['ബിൽ', 'മറ്റുള്ളവ', 'other', 'bills', 'പുതിയ', 'ഉപവിഭാഗം', 'new', 'subcategory', 'വെള്ളം', 'utilities']);
+  return liveSubs().filter(s => JSON.stringify(s.name) !== JSON.stringify(base.find(b => b.id === s.id)?.name)).map(s => {
+    const w = [s.name].flat().flatMap(n => tidy(n).split(/[^\p{L}\p{M}\d]+/u)).filter(x => x.length > 2 && !stop.has(x)).map(x => x.length > 4 ? x.replace(/[്ംു]$/, '') : x);
+    return w.length ? { label: [subName(s), subName(s)], cat: 'household', sub: s.id, rank: 6, re: wordRe(w) } : null;
+  }).filter(Boolean);
+}
+const NOT_MONEY = /^\s*-?\s*(കിലോ|ഗ്രാം|ലിറ്റ|പേർ|പേര|ദിവസ|മാസ|വർഷ|എണ്ണം|മണി|പാക്ക|പായ്ക്ക|കുപ്പി|ഡസ|ശതമാന|%|kg|kilo|gram|lit|km|month|day|year|people|person|pack|dozen|am\b|pm\b)/;
+const MON_RE = [['ജനുവരി', 'january|jan'], ['ഫെബ്രുവരി', 'february|feb'], ['മാർച്ച', 'march'], ['ഏപ്രി', 'april'], ['മെയ്|മേയ്', 'may'], ['ജൂൺ|ജൂണ', 'june'], ['ജൂലൈ|ജൂലായ്', 'july'], ['ഓഗസ്റ്റ|ആഗസ്റ്റ', 'august'], ['സെപ്റ്റം|സെപ്തം', 'september'], ['ഒക്ടോ', 'october'], ['നവം', 'november'], ['ഡിസം', 'december']].map(x => x.join('|'));
+const isoDay = (y, m, d) => { const x = new Date(y, m, d); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
+
+/** പറഞ്ഞ വാചകം → [{kind, cat, sub, amount, date, note, sure, why}] */
+function understand(raw) {
+  const s = tidy(raw), now = new Date(), Y = now.getFullYear(), Mo = now.getMonth(), D = now.getDate();
+  const nums = [], dates = [];
+  for (let i = 0; i < s.length; i++) {
+    if (i && /[\p{L}\p{M}\d.]/u.test(s[i - 1]) && !(/\d/.test(s[i]) && !/[\d.]/.test(s[i - 1]))) continue;
+    const n = readNumber(s.slice(i)); if (!n) continue;
+    const end = i + n.len, after = s.slice(end), before = s.slice(0, i);
+    // തീയതി: "5-ാം തീയതി", "ജനുവരി 5", "5 january"
+    const mAfter = MON_RE.findIndex(r => new RegExp('^(\\s?-?\\s?(ാം|ആം|th|st|nd|rd))?\\s*(of\\s+)?(' + r + ')').test(after)), mBefore = MON_RE.findIndex(r => new RegExp('(' + r + ')[\\p{L}\\p{M}]*\\s*$', 'u').test(before));
+    const mo = mAfter >= 0 ? mAfter : mBefore, dayWord = /^(\s?-?\s?(ാം|ആം|ാമത്തെ|ാമത്|th|st|nd|rd))?\s*(ത[ീി](യ്)?യ?തി|date)/.test(after);
+    if (Number.isInteger(n.v) && n.v >= 1 && n.v <= 31 && (mo >= 0 || dayWord || (n.ord && /^(th|st|nd|rd)/.test(after.trim())))) {
+      let m = mo >= 0 ? mo : Mo, y = Y; if (new Date(y, m, n.v) > now) { if (mo >= 0) y--; else m--; }
+      dates.push({ at: i, date: isoDay(y, m, n.v) });
+    } else if (!n.ord && !NOT_MONEY.test(after)) {
+      const cash = /^\s*(രൂപ|രൂഫ|rs\b|rupee|inr|₹|\/-)/.test(after) || /(₹|\brs\.?)\s*$/.test(before);
+      if (cash || n.v >= 10) nums.push({ at: i, end, v: n.v });
+    }
+    i = end - 1;
+  }
+  for (const [re, back] of [[/(?<![\p{L}\p{M}])(മിനിഞ്ഞാന്ന|മിനിയാന്ന|day before yesterday)/gu, 2], [/(?<![\p{L}\p{M}])(ഇന്നലെ|ഇന്നലത്തെ|innale|(?<!before )yesterday)/gu, 1], [/(?<![\p{L}\p{M}])(ഇന്ന്|ഇന്നത്തെ|today)/gu, 0]]) for (const m of s.matchAll(re)) dates.push({ at: m.index, date: isoDay(Y, Mo, D - back) });
+  const hits = [...ownWords(), ...WORDS].flatMap(w => [...s.matchAll(w.re)].map(m => ({ at: m.index, end: m.index + m[0].length, w })));
+  if (!nums.length) return [];
+  // ഓരോ തുകയ്ക്കും ബാധകമായ ഭാഗം: വാക്ക് തുകയ്ക്ക് മുമ്പാണോ ശേഷമാണോ എന്ന് നോക്കി മുറിക്കുന്നു
+  const cuts = [0, ...[...s.matchAll(/[,;\n]|\.\s|(?<![\p{L}\p{M}])പിന്നെ(?![\p{L}\p{M}])/gu)].map(m => m.index + m[0].length), s.length], parts = cuts.slice(1).map((e, i) => [cuts[i], e]).filter(([a, b]) => s.slice(a, b).trim());
+  const real = hits.filter(h => h.w.rank >= 1).sort((a, b) => a.at - b.at), lead = !real.length || real[0].at < nums[0].at;
+  const spans = parts.length === nums.length && parts.every(([a, b]) => nums.filter(n => n.at >= a && n.at < b).length === 1) ? parts
+    : nums.map((n, i) => lead ? [i ? nums[i - 1].end : 0, i === nums.length - 1 ? s.length : n.end] : [i ? n.at : 0, i === nums.length - 1 ? s.length : nums[i + 1].at]);
+  let date = today(); if (dates.length === 1 && dates[0].at > nums[nums.length - 1].at) date = dates[0].date;   // അവസാനം പറഞ്ഞ തീയതി എല്ലാത്തിനും
+  return nums.map((n, i) => {
+    const [a, b] = spans[i], seg = s.slice(a, b), mine = hits.filter(h => h.at >= a && h.at < b), gap = h => Math.min(Math.abs(h.at - n.end), Math.abs(n.at - h.end));
+    const top = mine.sort((x, y) => y.w.rank - x.w.rank || gap(x) - gap(y))[0]?.w, d = dates.filter(x => x.at >= a && x.at < b).pop();
+    if (d) date = d.date;
+    const it = { kind: 'expense', cat: '', sub: '', amount: n.v, date, note: '', sure: true };
+    if (!top) return { ...it, sure: false };
+    const paid = /കൊടുത്ത|നൽകി|paid|gave/.test(seg), took = /നിന്ന|from/.test(seg) && /എടുത്ത|ചെലവ|ചിലവ|took|spent|used/.test(seg);
+    if (top.cat === 'salary') return paid ? { ...it, cat: 'household', sub: subOf('other') ? 'other' : '', note: L() ? 'Salary paid' : 'ശമ്പളം കൊടുത്തത്' } : { ...it, kind: 'salary', sure: false };
+    if (top.cat === 'income') return { ...it, kind: 'income' };
+    if (top.cat === 'savings' || top.cat === 'emergency') return { ...it, cat: top.cat, kind: took ? 'expense' : top.cat === 'savings' ? 'saving' : 'emergency' };
+    const live = top.sub && subOf(top.sub) && !subOf(top.sub).gone ? top.sub : '', name = top.label[L()];
+    return { ...it, cat: top.cat, sub: top.cat === 'household' ? live || (liveSubs().find(x => x.id === 'other')?.id ?? '') : '', note: live && (name === subName(subOf(live)) || top.rank === 6) ? '' : name };
+  });
+}
+
+/* ---------- കേൾക്കൽ: ബ്രൗസറിന്റെ SpeechRecognition ---------- */
+const Recog = window.SpeechRecognition || window.webkitSpeechRecognition;
+const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+/* iPhone / iPad-ൽ Apple മലയാളം സ്പീച്ച് നൽകുന്നില്ല; അവിടെ തുടക്കം ഇംഗ്ലീഷിലാണ് */
+const voiceLang = () => S.voice || (isApple ? 'en' : S.lang);
+let rec = null;
+function stopListening() { const r = rec; rec = null; if (r) { r.onresult = r.onerror = r.onend = r.onstart = null; try { r.abort(); } catch { } } }
+function listen() {
+  const v = ui.voice; stopListening();
+  Object.assign(v, { on: false, partial: '', msg: '' });
+  if (!Recog) { v.msg = 'vNoMic'; v.typing = true; return render(); }
+  const r = rec = new Recog(); let text = '', err = '';
+  r.lang = voiceLang() === 'en' ? 'en-IN' : 'ml-IN'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  const done = () => { if (rec !== r) return; stopListening(); clearTimeout(wait); v.on = false; if (ui.voice !== v) return; if (text.trim()) return hear(text); v.msg = err || 'vSilent'; if (err && err !== 'vSilent') v.typing = true; render(); };
+  const wait = setTimeout(() => { if (rec === r && !v.ready) { err = 'vNoMic'; done(); } }, 15000);
+  v.ready = false;
+  r.onstart = () => { v.ready = v.on = true; render(); };
+  r.onresult = ev => { text = [...ev.results].map(x => x[0].transcript).join(' '); v.ready = v.on = true; v.partial = text; render(); };
+  r.onerror = ev => { err = { 'not-allowed': 'vDenied', 'service-not-allowed': 'vDenied', 'audio-capture': 'vNoMic', network: 'vNet', 'language-not-supported': 'vLang', 'no-speech': 'vSilent', aborted: 'vSilent' }[ev.error] || 'vNoMic'; if (ev.error !== 'no-speech') setTimeout(done, 300); };
+  r.onend = done;
+  try { r.start(); v.on = true; } catch { err = 'vNoMic'; return done(); }
+  render();
+}
+/** കേട്ടത് മനസ്സിലാക്കി, ഉറപ്പുള്ളവ ഉടൻ ചേർക്കുന്നു; സംശയമുള്ളവയ്ക്ക് ഒരു ടാപ്പ് ചോദിക്കുന്നു */
+function hear(text) {
+  const v = ui.voice, got = understand(text);
+  v.heard = text.trim(); v.partial = ''; v.on = false; v.msg = got.length ? '' : 'vNoAmt'; v.typing = !got.length; v.text = got.length ? '' : v.heard;
+  const k = calc(thisMonth()), ok = [];
+  for (const g of got) { g.key = uid(); g.ask = g.kind === 'salary' ? 'salary' : !g.cat && g.kind !== 'income' ? 'cat' : g.amount > Math.max(k.income, 1000) ? 'big' : ''; if (!g.ask) ok.push(g); }
+  v.items = [...got, ...v.items].slice(0, 30);
+  if (ok.length) mutate(() => ok.forEach(commit)); else render();
+}
+function commit(g) {
+  g.ask = '';
+  if (g.kind === 'income') { const m = g.date.slice(0, 7); S.extra[m] = r2((S.extra[m] || 0) + g.amount); g.done = true; }
+  else if (g.kind === 'salary') { g.was = salaryOf(g.date.slice(0, 7)); setFrom(S.salary, g.date.slice(0, 7), g.amount); g.done = true; }
+  else { g.id = uid(); S.entries.push({ id: g.id, type: g.kind, cat: g.cat, sub: g.sub, amount: g.amount, date: g.date, note: g.note }); }
+}
+const voiceItem = key => ui.voice?.items.find(x => x.key === key);
+function dropItem(g) {
+  if (g.id) S.entries = S.entries.filter(e => e.id !== g.id);
+  else if (g.done && g.kind === 'income') { const m = g.date.slice(0, 7), x = r2((S.extra[m] || 0) - g.amount); if (x > 0) S.extra[m] = x; else delete S.extra[m]; }
+  else if (g.done && g.kind === 'salary') setFrom(S.salary, g.date.slice(0, 7), g.was);
+  ui.voice.items = ui.voice.items.filter(x => x !== g);
+}
+function voiceHtml() {
+  const v = ui.voice, en = voiceLang() === 'en';
+  const row = g => {
+    const e = g.id && S.entries.find(x => x.id === g.id), x = e || g, kind = e ? e.type : g.kind, c = kind === 'income' || kind === 'salary' ? 'savings' : x.cat, s = x.sub && subOf(x.sub);
+    if (g.id && !e) return '';
+    const title = kind === 'income' ? t('extra') : kind === 'salary' ? t('salary') : !c ? t('vWhich') : kind === 'expense' ? (s ? `${t(c)}: ${esc(subName(s))}` : t(c)) : t(typeKey[kind]);
+    return `<li class="vrow" data-k="${g.key}"><div class="row">${c ? ico(c) : ''}<div class="grow"><b style="font-weight:600">${title}</b><br><span class="sm mute">${[x.date === today() ? '' : dayName(x.date), esc(x.note)].filter(Boolean).join(', ') || dayName(x.date)}</span></div><b class="n" style="font-size:20px">${f(x.amount)}</b></div>
+      ${g.ask === 'cat' ? `<div class="chips fold">${[...liveSubs().filter(q => ['groceries', 'bills'].includes(q.id)).map(q => ['household', q.id, esc(subName(q))]), ['household', '', t('household')], ['travel', '', t('travel')], ['personal', '', t('personal')], ['savings', '', t('saving')], ['emergency', '', t('emergencyDep')]].map(([q, u, n]) => `<button type="button" class="chip" data-c="${q}" data-act="vcat" data-key="${g.key}" data-v="${q}" data-sub="${u}"><span class="dot"></span>${n}</button>`).join('')}</div>`
+      : g.ask ? `<div class="two"><button type="button" class="btn slim" data-act="vdrop" data-v="${g.key}">${t('cancel')}</button><button type="button" class="btn pri slim" data-act="vok" data-v="${g.key}">${t(g.ask === 'salary' ? 'vSalary' : 'vBig')}</button></div>`
+      : `<div class="row between"><span class="tag ok">${ic('check')}${t('vAdded')}</span><span class="row" style="gap:0">${e ? `<button type="button" class="icb" data-act="vedit" data-v="${e.id}" aria-label="${t('edit')}: ${title}">${ic('pen')}</button>` : ''}<button type="button" class="icb" data-act="vdrop" data-v="${g.key}" aria-label="${t('del')}: ${title}">${ic('bin')}</button></span></div>`}</li>`;
+  };
+  const items = v.items.map(row).join('');
+  return `<div class="dlg"><div class="row between"><h2 id="voice-t">${t('vTitle')}</h2><button type="button" class="icb" data-act="closeVoice" aria-label="${t('close')}">${ic('x')}</button></div>
+    ${Recog ? `<div class="vmic ${v.on ? 'on' : ''} ${v.items.length ? 'small' : ''}"><button type="button" data-act="${v.on ? 'vstop' : 'vstart'}" aria-label="${t(v.on ? 'vStop' : 'vStart')}">${ic(v.on ? 'stop' : 'mic')}</button><p aria-live="polite" class="${v.partial ? 'said' : ''}">${v.partial ? esc(v.partial) : t(v.on ? 'vSpeak' : v.heard ? 'vMore' : 'vStart')}</p></div>` : ''}
+    ${v.msg ? note(v.msg === 'vSilent' ? '' : 'warn', t(v.msg) + (v.msg === 'vLang' || v.msg === 'vSilent' ? '' : '')) : ''}
+    ${v.heard && !v.partial && v.items.length && !v.typing ? `<p class="sm mute">${t('vHeard')} “${esc(v.heard)}”</p>` : ''}
+    ${items ? `<ul class="vlist">${items}</ul>` : ''}
+    ${!items || v.typing ? `<p class="sm mute">${t('vEg')}<br>${t(en ? 'vEgEn' : 'vEgMl')}</p>` : ''}
+    ${v.typing ? `<form class="form" data-submit="voice" style="gap:10px"><label class="fld">${t('vType')}<textarea class="inp" id="v-text" rows="2" data-in="vtext">${esc(v.text || '')}</textarea></label><p class="sm mute">${t(isApple ? 'vKeyApple' : 'vKey')}</p><button class="btn pri full" type="submit">${t('vAdd')}</button></form>` : `<button type="button" class="btn line full" data-act="vtype">${t('vTypeBtn')}</button>`}
+    ${Recog ? `<div class="fld">${t('vLangL')}${seg('vlang', [['ml', 'മലയാളം'], ['en', 'English']], voiceLang(), t('vLangL'))}</div>${isApple ? `<p class="sm mute">${t('vApple')}</p>` : ''}<p class="sm mute">${t('vPriv')}</p>` : ''}</div>`;
+}
+
+/* =====================================================================
+   8. വരയ്ക്കൽ (render): മാറിയ ഭാഗങ്ങൾ മാത്രം പുതുക്കുന്ന ചെറിയ DOM morph.
+      ടൈപ്പ് ചെയ്തുകൊണ്ടിരിക്കുന്ന ഫീൽഡ് ഒരിക്കലും മാറ്റിയെഴുതില്ല.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+function morph(el, html) { const tp = document.createElement('template'); tp.innerHTML = html; sync(el, tp.content); }
+function sync(a, b) {
+  const A = [...a.childNodes], B = [...b.childNodes];
+  B.forEach((n, i) => {
+    const o = A[i];
+    if (!o) a.append(n);
+    else if (o.nodeName !== n.nodeName || (o.dataset?.k !== n.dataset?.k)) o.replaceWith(n);
+    else if (n.nodeType === 3) { if (o.data !== n.data) o.data = n.data; }
+    else if (n.nodeType === 1) {
+      for (const x of [...o.attributes]) if (!n.hasAttribute(x.name)) o.removeAttribute(x.name);
+      for (const x of n.attributes) if (o.getAttribute(x.name) !== x.value) o.setAttribute(x.name, x.value);
+      const pick = n.nodeName === 'SELECT' ? n.value : null;
+      sync(o, n);
+      if (o === document.activeElement && o.type !== 'checkbox' && o.nodeName !== 'SELECT') return;
+      if (o.nodeName === 'INPUT') { if (o.type === 'checkbox') o.checked = n.hasAttribute('checked'); else { const v = n.getAttribute('value') ?? ''; if (o.value !== v) o.value = v; } }
+      else if (o.nodeName === 'TEXTAREA') { if (o.value !== n.textContent) o.value = n.textContent; }
+      else if (pick !== null && o.value !== pick) o.value = pick;
+    }
+  });
+  A.slice(B.length).forEach(n => n.remove());
+}
+const ROUTES = { home: viewHome, add: viewAdd, history: viewHistory, compare: viewCompare, setup: viewSetup };
+const NAV = [['home', 'home', 'navHome'], ['add', 'plus', 'navAdd'], ['history', 'list', 'navHistory'], ['compare', 'scale', 'navCompare'], ['setup', 'gear', 'navSetup']];
+/* ഡിഫോൾട്ട് എപ്പോഴും ലൈറ്റ്; സെറ്റിങ്സിൽ തിരഞ്ഞെടുത്താൽ മാത്രം ഡാർക്ക് */
+const modeNow = () => S.theme || 'light';
+function applyTheme() {
+  const d = modeNow();
+  if (document.documentElement.dataset.mode !== d) document.documentElement.dataset.mode = d;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--field').trim());
+}
+function renderBanner() {
+  morph($('banner'), storage.persistent ? '' : `<div><p>${t('banner')}</p><button data-act="json">${t('bJson')}</button><button data-act="html">${t('bHtml')}</button></div>`);
+}
+function render() {
+  ui.page ??= blankForm();
+  document.documentElement.lang = S.lang; document.title = TXT.appTitle[L()];
+  applyTheme(); renderBanner();
+  const icon = document.querySelector('link[rel=icon]')?.href || '';
+  morph($('nav'), `<div class="brand"><img src="${icon}" alt="" width="46" height="46"><span>${t('app')}${arabic}</span></div>${NAV.map(([r, i, k]) => `<a href="#${r}" data-act="goto" data-v="${r}" ${ui.route === r ? 'aria-current="page"' : ''}>${ic(i)}<span>${t(k)}</span></a>`).join('')}`);
+  $('nav').setAttribute('aria-label', TXT.app[L()]);
+  $('fab').setAttribute('aria-label', TXT.addT[L()]); $('fab').title = TXT.addT[L()];
+  $('fab').hidden = false; $('micfab').hidden = false; for (const x of ['fab', 'micfab']) $(x).style.display = ui.route === 'add' ? 'none' : '';
+  $('micfab').setAttribute('aria-label', TXT.vTitle[L()]); $('micfab').title = TXT.vTitle[L()];
+  morph($('view'), `<div data-k="${ui.route}">${ROUTES[ui.route]()}</div>`);
+  if (ui.sheet) { morph($('sheet'), sheetHtml()); if (!$('sheet').open) $('sheet').showModal(); } else if ($('sheet').open) $('sheet').close();
+  if (ui.voice) { morph($('voice'), voiceHtml()); if (!$('voice').open) $('voice').showModal(); } else if ($('voice').open) $('voice').close();
+}
+function go(route, anchor) {
+  if (!ROUTES[route]) route = 'home';
+  const same = ui.route === route; ui.route = route;
+  if (route === 'add' && !same) ui.page = blankForm();
+  if (route !== 'setup') ui.splitDraft = null;
+  render();
+  if (location.hash.slice(1) !== route) try { history.pushState(null, '', '#' + route); } catch { }
+  const el = anchor && $(anchor);
+  if (el) el.scrollIntoView({ block: 'start' }); else if (!same) scrollTo(0, 0);
+}
+/* ---------- ടോസ്റ്റ്, ഡയലോഗ് ---------- */
+let toastTimer, toastShown = false;
+function toast(html, canUndo) { toastShown = true; $('toast').innerHTML = `<div><span>${html}</span>${canUndo ? `<button data-act="undo">${t('undo')}</button>` : ''}</div>`; clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, canUndo ? 7000 : 4500); }
+function hideToast() { toastShown = false; $('toast').innerHTML = ''; }
+function ask(title, text, yes, danger) {
+  return new Promise(res => {
+    const d = $('ask');
+    d.innerHTML = `<form method="dialog" class="dlg"><h2>${title}</h2><p>${text}</p><div class="two"><button class="btn" value="">${t('cancel')}</button><button class="btn ${danger ? 'dng' : 'pri'}" value="y">${yes}</button></div></form>`;
+    d.returnValue = ''; d.onclose = () => res(d.returnValue === 'y'); d.showModal();
+  });
+}
+function showCopy(name, data) {
+  const d = $('ask');
+  d.innerHTML = `<form method="dialog" class="dlg"><h2>${t('copyT')}</h2><p>${t('copyS', { f: name })}</p><textarea class="inp sm" id="copy-src" readonly rows="6"></textarea><div class="two"><button class="btn" value="">${t('close')}</button><button type="button" class="btn pri" data-act="copy">${t('copy')}</button></div></form>`;
+  $('copy-src').value = data; d.onclose = null; if (!d.open) d.showModal();
+}
+/* =====================================================================
+   9. പ്രവർത്തനങ്ങൾ: data-act (ക്ലിക്ക്), data-in (ടൈപ്പിങ്), data-ch (മാറ്റം)
+   ===================================================================== */
+function openSheet(x) { ui.sheet = x; $('sheet').innerHTML = ''; render(); }
+function setType(ns, v) { const x = ui[ns]; x.type = v; x.preset = ''; x.cat = v === 'saving' ? 'savings' : v === 'emergency' ? 'emergency' : x.cat === 'savings' || x.cat === 'emergency' ? 'personal' : x.cat; fixSub(x); }
+function fixSub(x) { if (x.type === 'expense' && x.cat === 'household') { if (!subOf(x.sub)) x.sub = (liveSubs().find(s => s.id === 'groceries') || liveSubs()[0])?.id || ''; } else x.sub = ''; }
+const ACT = {
+  goto: (v, el) => go(v, el.dataset.to),
+  month: v => { ui.month = v === '0' ? thisMonth() : addMonth(ui.month, +v); ui.splitDraft = null; render(); },
+  jump: v => { ui.sel = v; if (v === 'household') ui.openHouse = true; render(); $('cat-' + v).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
+  house: () => { ui.openHouse = !ui.openHouse; render(); },
+  pyf: togglePyf,
+  paid: v => { const s = subOf(v), k = calc(ui.month), u = sum(k.list.filter(e => e.type === 'expense' && e.sub === v).map(e => e.amount)), x = r2(s.fixed - u); mutate(() => S.entries.push({ id: uid(), type: 'expense', cat: 'household', sub: v, amount: x, date: dateFor(ui.month), note: '' }), t('saved', { x: `${subName(s)} ${f(x)}` })); },
+  chart: v => { ui.chart = v; render(); }, sel: v => { ui.sel = v; render(); },
+  efm: v => mutate(() => { S.ef.months = +v; }), redirect: redirectEmergency, unredirect: restoreEmergency,
+  roll: v => { const x = calc(ui.month).c[v].left; if (x > 0) mutate(() => S.entries.push({ id: uid(), type: 'transfer', cat: v, sub: '', amount: x, date: dateFor(ui.month), note: '' }), t('rollDone', { x: f(x) })); },
+  voice: () => { ui.voice = { items: [], on: false, partial: '', heard: '', msg: '', text: '', typing: false }; $('voice').innerHTML = ''; listen(); },
+  closeVoice: () => { stopListening(); ui.voice = null; render(); }, vstart: () => listen(), vstop: () => { try { rec?.stop(); } catch { } },
+  vtype: () => { stopListening(); Object.assign(ui.voice, { typing: true, on: false, partial: '' }); render(); $('v-text').focus(); },
+  vcat: (v, el) => { const g = voiceItem(el.dataset.key); mutate(() => { g.kind = v === 'savings' ? 'saving' : v === 'emergency' ? 'emergency' : 'expense'; g.cat = v; g.sub = v === 'household' ? el.dataset.sub || (liveSubs().find(s => s.id === 'other')?.id ?? '') : ''; commit(g); }); },
+  vok: v => mutate(() => commit(voiceItem(v))), vdrop: v => mutate(() => dropItem(voiceItem(v))),
+  vedit: v => { stopListening(); ui.voice = null; ACT.edit(v); },
+  vlang: v => { stopListening(); ui.voice.on = false; mutate(() => { S.voice = v; }); },
+  add: () => openSheet(blankForm()), closeSheet: () => { ui.sheet = null; render(); },
+  preset: (v, el) => { const x = ui[el.dataset.ns], p = PRESETS.find(q => q[0] === v), s = subOf(p[2]), notes = PRESETS.flatMap(q => TXT[q[0]]);
+    x.type = 'expense'; x.cat = p[1]; x.sub = p[2]; x.preset = v; x.err = ''; if (s?.fixed && !parseAmt(x.amount)) x.amount = String(s.fixed);
+    if (!x.note || notes.includes(x.note)) x.note = ['pRent', 'pEmi', 'pGroc'].includes(v) ? '' : TXT[v][L()];
+    render(); $(el.dataset.ns + '-amount').focus(); },
+  fcat: (v, el) => { const x = ui[el.dataset.ns]; x.cat = v; x.preset = ''; fixSub(x); render(); },
+  edit: v => { const e = S.entries.find(q => q.id === v); openSheet({ ...e, amount: String(e.amount), err: '' }); },
+  del: v => mutate(() => { S.entries = S.entries.filter(e => e.id !== v); }, t('deleted')),
+  filter: (v, el) => { const k = el.dataset.f; ui[k] = ui[k] === v ? '' : v; if (k === 'fs' && v) { ui.fc = 'household'; if (ui.ft !== 'expense') ui.ft = ''; } if (k === 'fc' && v !== 'household') ui.fs = ''; render(); },
+  clearF: () => { ui.q = ui.ft = ui.fc = ui.fs = ''; render(); },
+  sbrule: v => { ui.sb.rule = v; render(); },
+  useSalary: () => { const s = ui.sb.salary; mutate(() => setFrom(S.salary, ui.month, s), t('salarySet', { m: monthName(ui.month), x: f(s) })); },
+  apply: v => mutate(() => setSplit(ui.month, RULES[v].split), t('applyDone', { m: monthName(ui.month), r: RULES[v].code })),
+  splitEdit: () => { ui.splitDraft = { ...splitOf(ui.month) }; render(); }, splitCancel: () => { ui.splitDraft = null; render(); },
+  splitPreset: v => { if (ui.splitDraft) { ui.splitDraft = { ...RULES[v].split }; render(); } else if (!sameSplit(splitOf(ui.month), RULES[v].split)) ACT.apply(v); },
+  step: (v, el) => { const d = ui.splitDraft, c = el.dataset.c; d[c] = Math.min(100, Math.max(0, r2((+d[c] || 0) + +v))); render(); },
+  splitSave: () => { const d = ui.splitDraft; if (Math.abs(sum(CATS.map(c => +d[c] || 0)) - 100) > .005) return; ui.splitDraft = null; mutate(() => setSplit(ui.month, d), t('applyDone', { m: monthName(ui.month), r: CATS.map(c => num.format(d[c])).join('-') })); },
+  subAdd: () => { const id = uid(); mutate(() => S.subs.push({ id, name: TXT.newSub[L()], fixed: 0, commit: false })); $('sn-' + id).focus(); $('sn-' + id).select(); },
+  subDel: v => { const s = subOf(v); mutate(() => { if (S.entries.some(e => e.sub === v)) { s.gone = true; s.fixed = 0; } else S.subs = S.subs.filter(x => x.id !== v); if (ui.fs === v) ui.fs = ''; }, t('subGone', { x: subName(s) })); },
+  lang: v => mutate(() => { S.lang = v; }), theme: v => mutate(() => { S.theme = v; }),
+  sample: loadSample, unsample: clearSample, json: exportJson, csv: exportCsv, html: exportHtml, reset: resetAll, import: () => $('file').click(), undo,
+  copy: async () => { const x = $('copy-src'); x.focus(); x.select(); let ok = false; try { await navigator.clipboard.writeText(x.value); ok = true; } catch { try { ok = document.execCommand('copy'); } catch { } } document.querySelector('[data-act=copy]').textContent = TXT[ok ? 'copied' : 'copyFail'][L()]; },
+};
+const INP = {
+  vtext: el => { ui.voice.text = el.value; },
+  q: el => { ui.q = el.value; render(); },
+  sb: el => { ui.sb.salary = parseAmt(el.value); render(); }, sbr: el => { if (document.activeElement?.id === 'sb-salary') document.activeElement.blur(); ui.sb.salary = +el.value; render(); },
+  sp: el => { ui.splitDraft[el.dataset.cat] = Math.min(100, parseAmt(el.value)); render(); },
+};
+const CHG = {
+  salary: el => { const v = parseAmt(el.value); if (v !== salaryOf(ui.month)) mutate(() => setFrom(S.salary, ui.month, v), t('salarySet', { m: monthName(ui.month), x: f(v) })); },
+  extra: el => { const v = parseAmt(el.value); if (v !== (S.extra[ui.month] || 0)) mutate(() => { if (v) S.extra[ui.month] = v; else delete S.extra[ui.month]; }); },
+  opening: el => mutate(() => { S.ef.opening = parseAmt(el.value); }),
+  subName: el => { const s = subOf(el.dataset.id), v = el.value.trim(); if (v && v !== subName(s)) mutate(() => { s.name = v; }); else render(); },
+  subFixed: el => mutate(() => { subOf(el.dataset.id).fixed = parseAmt(el.value); }),
+  subCommit: el => mutate(() => { subOf(el.dataset.id).commit = el.checked; }),
+};
+function submitEntry(ns) {
+  const x = ui[ns], amount = parseAmt(x.amount);
+  x.err = !amount ? t('errAmt') : !/^\d{4}-\d{2}-\d{2}$/.test(x.date) ? t('errDate') : '';
+  if (x.err) { render(); $(ns + (amount ? '-date' : '-amount')).focus(); return; }
+  const e = { id: x.id || uid(), type: x.type, cat: x.cat, sub: x.sub || '', amount, date: x.date, note: x.note.trim() };
+  if (ns === 'sheet') ui.sheet = null; else ui.page = { ...blankForm(), date: x.date };
+  const where = e.date.slice(0, 7) !== ui.month ? `, ${monthName(e.date.slice(0, 7))}` : '', label = e.type === 'expense' ? (e.sub ? subName(subOf(e.sub)) : TXT[e.cat][L()]) : TXT[typeKey[e.type]][L()];
+  document.activeElement?.blur();
+  mutate(() => { const i = S.entries.findIndex(q => q.id === e.id); if (i < 0) S.entries.push(e); else S.entries[i] = { ...e, ...(S.entries[i].auto && e.type !== 'expense' ? { auto: true } : {}) }; }, x.id ? t('updated') : t('saved', { x: `${label} ${f(amount)}${where}` }));
+}
+/* ഫീൽഡ് മാറ്റിയ ഉടൻ മറ്റൊരു ബട്ടൺ അമർത്തുമ്പോൾ ലേഔട്ട് നീങ്ങി ക്ലിക്ക് നഷ്ടപ്പെടാതിരിക്കാൻ,
+   അമർത്തിപ്പിടിച്ചിരിക്കുന്ന സമയത്തെ മാറ്റങ്ങൾ ക്ലിക്ക് എത്തുന്നതുവരെ മാറ്റിവെക്കുന്നു. */
+let pressing = false, pending = [];
+const flush = () => { pressing = false; const q = pending; pending = []; q.forEach(fn => fn()); };
+const settle = fn => pressing ? pending.push(fn) : fn();
+addEventListener('mousedown', () => { pressing = true; setTimeout(flush, 1200); }, true);
+addEventListener('mouseup', () => setTimeout(flush), true);
+document.addEventListener('click', ev => {
+  flush();
+  const el = ev.target.closest?.('[data-act]'); if (!el || el.disabled) return;
+  if (el.tagName === 'A') ev.preventDefault();
+  const [a, arg] = el.dataset.act.split(':'), v = el.dataset.v;
+  if (a === 'ftype') { setType(arg, v); render(); } else if (a === 'quiz') { ui.quiz[arg] = v; render(); } else ACT[a]?.(v, el);
+});
+document.addEventListener('input', ev => {
+  const el = ev.target, k = el.dataset?.in; if (!k) return;
+  if (k.startsWith('f:')) { const x = ui[el.dataset.ns]; x[k.slice(2)] = el.value; x.err = ''; render(); } else INP[k](el);
+});
+document.addEventListener('change', ev => { const k = ev.target.dataset?.ch; if (k) settle(() => CHG[k](ev.target)); });
+document.addEventListener('submit', ev => { const el = ev.target; if (el.dataset.submit === 'entry') { ev.preventDefault(); submitEntry(el.dataset.ns); } else if (el.dataset.submit === 'voice') { ev.preventDefault(); const x = $('v-text').value; stopListening(); document.activeElement?.blur(); if (x.trim()) hear(x); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches?.('input[data-ch]:not([type=checkbox])')) ev.target.blur(); });
+document.addEventListener('focusin', ev => { if (ev.target.inputMode === 'decimal') setTimeout(() => { if (document.activeElement === ev.target) ev.target.select(); }); });
+document.addEventListener('focusout', () => setTimeout(() => settle(render)));   // ഫീൽഡ് വിടുമ്പോൾ തുക ₹1,00,000 രൂപത്തിലാക്കുന്നു
+document.addEventListener('pointerover', ev => { if (ev.pointerType !== 'mouse') return; const el = ev.target.closest?.('[data-hover]'); if (el && ui.sel !== el.dataset.v) { ui.sel = el.dataset.v; render(); } });
+$('fab').addEventListener('click', ACT.add); $('micfab').addEventListener('click', ACT.voice);
+$('voice').addEventListener('close', () => { if (ui.voice) ACT.closeVoice(); });
+$('voice').addEventListener('click', ev => { if (ev.target === $('voice')) ACT.closeVoice(); });
+$('sheet').addEventListener('close', () => { if (ui.sheet) { ui.sheet = null; render(); } });
+$('sheet').addEventListener('click', ev => { if (ev.target === $('sheet')) $('sheet').close(); });
+$('file').addEventListener('change', async ev => { const x = ev.target.files[0]; ev.target.value = ''; if (x) await importJson(x); });
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+addEventListener('popstate', () => go(location.hash.slice(1)));
+storage.subscribe(async () => { const s = normalize(await storage.load()); if (s) { S = s; undoState = null; render(); } });
+let lastDay = today();   // ആപ്പ് തുറന്നുവെച്ചിരിക്കെ ദിവസം മാറിയാൽ
+document.addEventListener('visibilitychange', () => { if (!document.hidden && today() !== lastDay) { if (ui.month === lastDay.slice(0, 7)) ui.month = thisMonth(); lastDay = today(); render(); } });
+
+/* ---------- തുടക്കം ---------- */
+async function start(kept) {
+  S = normalize(await storage.load()) || S;
+  if (kept?.page) { ui.page = kept.page; ui.sheet = kept.sheet; ui.sb = kept.sb; ui.quiz = kept.quiz; ui.month = kept.month; }
+  const r = location.hash.slice(1); ui.route = ROUTES[r] ? r : 'home';
+  render();
+  if (hosted()) window.claude.use('downloads');
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ page: ui.page, sheet: ui.sheet, sb: ui.sb, quiz: ui.quiz, month: ui.month }));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+</script>
+</body>
+</html>
